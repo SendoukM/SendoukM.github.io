@@ -1,28 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CliqueClaque - Game Jam 2026</title>
-    <meta name="description" content="CliqueClaque, jeu créé en 30 h à la Code Game Jam 2026 sur le thème « Fêtes des cliques » : concept, direction artistique et téléchargement." />
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/pages/projets/cliqueclaque.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="CliqueClaque - Game Jam 2026" />
-    <meta property="og:description" content="CliqueClaque, jeu créé en 30 h à la Code Game Jam 2026 sur le thème « Fêtes des cliques » : concept, direction artistique et téléchargement." />
-    <meta property="og:url" content="https://sendoukm.github.io/pages/projets/cliqueclaque.html" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="../../assets/css/cliqueclaque.css">
-</head>
-<body class="p-4 md:p-10">
-
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="CliqueClaque - Game Jam 2026"
+  description="CliqueClaque, jeu créé en 30 h à la Code Game Jam 2026 sur le thème « Fêtes des cliques » : concept, direction artistique et téléchargement."
+  path="pages/projets/cliqueclaque.html"
+  fonts="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Quicksand:wght@500;700&display=swap"
+  css="assets/css/cliqueclaque.css"
+  bodyClass="p-4 md:p-10"
+>
 <nav class="max-w-6xl mx-auto flex justify-between items-center mb-16">
     <a href="../../index.html#projects" class="group flex items-center gap-2 font-bold text-sm hover:text-yellow-600 transition">
         <span class="transition-transform group-hover:-translate-x-1">←</span>
@@ -144,7 +130,7 @@
 
 </main>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../../assets/js/cliqueclaque.js"></script>
-</body>
-</html>
+<script>
+  import '../../../scripts/pages/cliqueclaque.js';
+</script>
+</BaseLayout>

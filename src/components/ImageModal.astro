@@ -1,0 +1,17 @@
+---
+// Modale d'agrandissement d'image. Chaque page garde son propre style via les props.
+// Le comportement (ouvrir / fermer) est dans src/scripts/lib/modal.js.
+interface Props {
+  /** Classes du fond de la modale (couleur, flou, transition) */
+  overlayClass: string;
+  /** Classes de l'image agrandie (bordure, ombre, arrondi) */
+  imgClass: string;
+  alt?: string;
+}
+
+const { overlayClass, imgClass, alt } = Astro.props;
+---
+<div id="imageModal" class={`fixed inset-0 z-[100] hidden flex items-center justify-center p-4 cursor-pointer ${overlayClass}`} onclick="closeModal()">
+  <img id="modalImage" src="" alt={alt} class={`max-w-full max-h-[90vh] transform scale-95 transition-transform duration-300 ${imgClass}`} />
+  <slot />
+</div>

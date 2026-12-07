@@ -1,35 +1,15 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projet Pokémon TCG - Mohamed Sendouk</title>
-  <meta name="description" content="Jeu Pokémon TCG complet développé en Java avec une interface JavaFX, respectant les règles officielles du jeu de cartes." />
-  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-  <link rel="canonical" href="https://sendoukm.github.io/pages/projets/projet-pokemon-tcg.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="Projet Pokémon TCG - Mohamed Sendouk" />
-  <meta property="og:description" content="Jeu Pokémon TCG complet développé en Java avec une interface JavaFX, respectant les règles officielles du jeu de cartes." />
-  <meta property="og:url" content="https://sendoukm.github.io/pages/projets/projet-pokemon-tcg.html" />
-  <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- AOS CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-  <link rel="stylesheet" href="../../assets/css/projet-pokemon-tcg.css">
-</head>
-<body class="bg-gray-50 text-gray-800">
-
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ImageModal from '../../../components/ImageModal.astro';
+---
+<BaseLayout
+  title="Projet Pokémon TCG - Mohamed Sendouk"
+  description="Jeu Pokémon TCG complet développé en Java avec une interface JavaFX, respectant les règles officielles du jeu de cartes."
+  path="pages/projets/projet-pokemon-tcg.html"
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;700&display=swap"
+  css="assets/css/projet-pokemon-tcg.css"
+  bodyClass="bg-gray-50 text-gray-800"
+>
 <!-- NAVBAR -->
 <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
   <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
@@ -127,27 +107,27 @@
             <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
           </div>
           <div class="font-mono text-[10px] leading-tight text-gray-600 overflow-hidden">
-            <p><span class="text-purple-600">public class</span> <span class="text-yellow-600">Pokemon</span> {</p>
+            <p><span class="text-purple-600">public class</span> <span class="text-yellow-600">Pokemon</span> &#123;</p>
             <p class="pl-4"><span class="text-purple-600">private</span> <span class="text-purple-600">int</span> degats;</p>
             <p class="pl-4"><span class="text-purple-600">private</span> <span class="text-purple-600">boolean</span> estBrule;</p>
             <p class="pl-4"><span class="text-purple-600">private</span> <span class="text-purple-600">boolean</span> degatsEvite;</p>
             <br>
-            <p class="pl-4"><span class="text-purple-600">public void</span> evoluer(CartePokemon c) {</p>
+            <p class="pl-4"><span class="text-purple-600">public void</span> evoluer(CartePokemon c) &#123;</p>
             <p class="pl-8"><span class="text-purple-600">this</span>.cartePokemon = c;</p>
             <p class="pl-8"><span class="text-purple-600">this</span>.cartes.add(c);</p>
-            <p class="pl-4">}</p>
+            <p class="pl-4">&#125;</p>
             <br>
-            <p class="pl-4"><span class="text-purple-600">public void</span> appliquerDegats(<span class="text-purple-600">int</span> nb, Joueur j) {</p>
-            <p class="pl-8"><span class="text-purple-600">if</span> (!degatsEvite) {</p>
+            <p class="pl-4"><span class="text-purple-600">public void</span> appliquerDegats(<span class="text-purple-600">int</span> nb, Joueur j) &#123;</p>
+            <p class="pl-8"><span class="text-purple-600">if</span> (!degatsEvite) &#123;</p>
             <p class="pl-12"><span class="text-gray-400">// Gestion Faiblesse</span></p>
             <p class="pl-12"><span class="text-purple-600">if</span> (type == carte.getFaiblesse()) nb *= 2;</p>
             <p class="pl-12">degats += nb;</p>
             <p class="pl-12"><span class="text-purple-600">if</span> (degatsSubitAugmente) degats += 20;</p>
-            <p class="pl-8">} <span class="text-purple-600">else</span> {</p>
+            <p class="pl-8">&#125; <span class="text-purple-600">else</span> &#123;</p>
             <p class="pl-12">j.log(getNom() + <span class="text-green-600">" évite tout !"</span>);</p>
-            <p class="pl-8">}</p>
-            <p class="pl-4">}</p>
-            <p>}</p>
+            <p class="pl-8">&#125;</p>
+            <p class="pl-4">&#125;</p>
+            <p>&#125;</p>
           </div>
         </div>
       </div>
@@ -373,13 +353,11 @@
 </footer>
 
 <!-- Modal pour l'agrandissement d'image -->
-<div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer" onclick="closeModal()">
-  <img id="modalImage" src="" alt="Agrandissement" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl transform scale-95 transition-transform duration-300">
-</div>
+<ImageModal overlayClass="bg-black/90 backdrop-blur-sm" imgClass="rounded-lg shadow-2xl" alt="Agrandissement" />
 
 <!-- AOS JS -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../../assets/js/projet-pokemon-tcg.js"></script>
 
-</body>
-</html>
+<script>
+  import '../../../scripts/pages/projet-pokemon-tcg.js';
+</script>
+</BaseLayout>

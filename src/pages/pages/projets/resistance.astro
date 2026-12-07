@@ -1,35 +1,16 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NIRD Résistance - Nuit de l'Info 2025</title>
-    <meta name="description" content="NIRD Résistance, projet de la Nuit de l'Info 2025 : jeu de décision stratégique, chatbot « Chat-rlatan » et easter eggs." />
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/pages/projets/resistance.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="NIRD Résistance - Nuit de l'Info 2025" />
-    <meta property="og:description" content="NIRD Résistance, projet de la Nuit de l'Info 2025 : jeu de décision stratégique, chatbot « Chat-rlatan » et easter eggs." />
-    <meta property="og:url" content="https://sendoukm.github.io/pages/projets/resistance.html" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-
-    <!-- AOS CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="../../assets/css/resistance.css">
-</head>
-<body class="selection:bg-cyan-900 selection:text-white">
-
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ImageModal from '../../../components/ImageModal.astro';
+---
+<BaseLayout
+  title="NIRD Résistance - Nuit de l'Info 2025"
+  description="NIRD Résistance, projet de la Nuit de l'Info 2025 : jeu de décision stratégique, chatbot « Chat-rlatan » et easter eggs."
+  path="pages/projets/resistance.html"
+  fonts="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap"
+  css="assets/css/resistance.css"
+  htmlClass="scroll-smooth"
+  bodyClass="selection:bg-cyan-900 selection:text-white"
+>
 <div class="scanlines"></div>
 <div class="ambient-light">
     <div class="blob blob-cyan"></div>
@@ -304,13 +285,11 @@
 </footer>
 
 <!-- MODAL IMAGE -->
-<div id="imageModal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer transition-opacity duration-300 opacity-0" onclick="closeModal()">
-    <img id="modalImage" src="" class="max-w-full max-h-[90vh] border-2 border-cyan-500 shadow-[0_0_50px_rgba(0,243,255,0.3)] transform scale-95 transition-transform duration-300">
-    <div class="absolute bottom-10 text-white font-mono bg-black/50 px-4 py-2 rounded">CLIQUER POUR FERMER</div>
-</div>
+<ImageModal overlayClass="bg-black/95 backdrop-blur-md transition-opacity duration-300 opacity-0" imgClass="border-2 border-cyan-500 shadow-[0_0_50px_rgba(0,243,255,0.3)]">
+  <div class="absolute bottom-10 text-white font-mono bg-black/50 px-4 py-2 rounded">CLIQUER POUR FERMER</div>
+</ImageModal>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../../assets/js/resistance.js"></script>
-
-</body>
-</html>
+<script>
+  import '../../../scripts/pages/resistance.js';
+</script>
+</BaseLayout>

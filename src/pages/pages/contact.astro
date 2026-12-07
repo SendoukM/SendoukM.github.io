@@ -1,34 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact - Sendouk Mohamed</title>
-    <meta name="description" content="Contacter Mohamed Sendouk : ouvert aux stages et aux projets collaboratifs. LinkedIn, GitHub, e-mail et CV." />
-    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/pages/contact.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Contact - Sendouk Mohamed" />
-    <meta property="og:description" content="Contacter Mohamed Sendouk : ouvert aux stages et aux projets collaboratifs. LinkedIn, GitHub, e-mail et CV." />
-    <meta property="og:url" content="https://sendoukm.github.io/pages/contact.html" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-
-    <!-- AOS CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="../assets/css/contact.css">
-</head>
-<body class="bg-gray-50 text-gray-800">
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contact - Sendouk Mohamed"
+  description="Contacter Mohamed Sendouk : ouvert aux stages et aux projets collaboratifs. LinkedIn, GitHub, e-mail et CV."
+  path="pages/contact.html"
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600&display=swap"
+  css="assets/css/contact.css"
+  bodyClass="bg-gray-50 text-gray-800"
+>
 <!-- BACKGROUND PARTICLES -->
 <div class="tech-bg" id="tech-bg"></div>
 
@@ -212,10 +192,10 @@
 </footer>
 
 <!-- AOS JS -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <div class="cursor-dot"></div>
 <div class="cursor-outline"></div>
 
-<script src="../assets/js/contact.js"></script>
-</body>
-</html>
+<script>
+  import '../../scripts/pages/contact.js';
+</script>
+</BaseLayout>

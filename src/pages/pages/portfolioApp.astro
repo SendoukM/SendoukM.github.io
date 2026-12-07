@@ -1,35 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio d'Apprentissage - Sendouk Mohamed</title>
-    <meta name="description" content="Portfolio d'apprentissage de Mohamed Sendouk : compétences du BUT Informatique illustrées par les projets réalisés." />
-    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/pages/portfolioApp.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Portfolio d'Apprentissage - Sendouk Mohamed" />
-    <meta property="og:description" content="Portfolio d'apprentissage de Mohamed Sendouk : compétences du BUT Informatique illustrées par les projets réalisés." />
-    <meta property="og:url" content="https://sendoukm.github.io/pages/portfolioApp.html" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="../assets/css/portfolioApp.css">
-</head>
-<body class="bg-gray-50 text-gray-800">
-
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Portfolio d'Apprentissage - Sendouk Mohamed"
+  description="Portfolio d'apprentissage de Mohamed Sendouk : compétences du BUT Informatique illustrées par les projets réalisés."
+  path="pages/portfolioApp.html"
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;700&display=swap"
+  css="assets/css/portfolioApp.css"
+  bodyClass="bg-gray-50 text-gray-800"
+>
 <!-- NAVBAR responsive -->
 <header class="fixed w-full bg-white shadow-sm z-50">
     <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
@@ -882,9 +861,7 @@
     </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../assets/js/portfolioApp.js"></script>
-
-
-</body>
-</html>
+<script>
+  import '../../scripts/pages/portfolioApp.js';
+</script>
+</BaseLayout>

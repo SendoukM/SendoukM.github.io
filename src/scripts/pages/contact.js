@@ -1,3 +1,5 @@
+import AOS from '../lib/aos.js';
+
     AOS.init({ duration: 1000, once: true });
 
     document.querySelectorAll(".contact-card,.info-card")

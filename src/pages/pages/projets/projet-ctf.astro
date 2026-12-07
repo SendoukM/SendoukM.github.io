@@ -1,34 +1,16 @@
-<!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projet YGGAMES CTF - Mohamed Sendouk</title>
-  <meta name="description" content="YGGAMES CTF : plateforme Capture The Flag complète pour l'association Yggames, autour de la société secrète Alkara (CTFd, Docker, design custom)." />
-  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-  <link rel="canonical" href="https://sendoukm.github.io/pages/projets/projet-ctf.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="Projet YGGAMES CTF - Mohamed Sendouk" />
-  <meta property="og:description" content="YGGAMES CTF : plateforme Capture The Flag complète pour l'association Yggames, autour de la société secrète Alkara (CTFd, Docker, design custom)." />
-  <meta property="og:url" content="https://sendoukm.github.io/pages/projets/projet-ctf.html" />
-  <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <link rel="stylesheet" href="../../assets/css/projet-ctf.css">
-</head>
-<body class="selection:bg-emerald-300/30 selection:text-emerald-50 custom-scrollbar">
-
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ImageModal from '../../../components/ImageModal.astro';
+---
+<BaseLayout
+  title="Projet YGGAMES CTF - Mohamed Sendouk"
+  description="YGGAMES CTF : plateforme Capture The Flag complète pour l'association Yggames, autour de la société secrète Alkara (CTFd, Docker, design custom)."
+  path="pages/projets/projet-ctf.html"
+  fonts="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+  css="assets/css/projet-ctf.css"
+  htmlClass="scroll-smooth"
+  bodyClass="selection:bg-emerald-300/30 selection:text-emerald-50 custom-scrollbar"
+>
 <div class="ambient-light">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
@@ -427,12 +409,9 @@
   </div>
 </footer>
 
-<div id="imageModal" class="fixed inset-0 z-[100] hidden bg-slate-900/95 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer transition-opacity duration-300 opacity-0" onclick="closeModal()">
-  <img id="modalImage" src="" alt="Agrandissement" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl transform scale-95 transition-transform duration-300 border border-white/10">
-</div>
+<ImageModal overlayClass="bg-slate-900/95 backdrop-blur-md transition-opacity duration-300 opacity-0" imgClass="rounded-xl shadow-2xl border border-white/10" alt="Agrandissement" />
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="../../assets/js/projet-ctf.js"></script>
-
-</body>
-</html>
+<script>
+  import '../../../scripts/pages/projet-ctf.js';
+</script>
+</BaseLayout>

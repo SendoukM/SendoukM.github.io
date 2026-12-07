@@ -1,3 +1,6 @@
+import AOS from '../lib/aos.js';
+import * as THREE from 'three';
+
   AOS.init({ duration: 1000, once: true });
   
   const scrollToTopBtn = document.getElementById('scrollToTop');
@@ -47,7 +50,7 @@
 
     if (skipBtn) skipBtn.addEventListener('click', closeIntro);
 
-    if (!window.THREE || !container) {
+    if (!container) {
       setTimeout(closeIntro, 500);
       return;
     }

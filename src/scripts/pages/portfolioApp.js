@@ -1,3 +1,5 @@
+import AOS from '../lib/aos.js';
+
     AOS.init({ duration: 1000, once: true });
 
     // Filtre niveaux
@@ -88,3 +90,6 @@
             }
         });
     }
+
+// Appelée depuis les attributs onclick du HTML
+window.filterById = filterById;

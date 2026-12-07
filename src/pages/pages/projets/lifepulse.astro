@@ -1,26 +1,13 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifePulse — Assistant Santé Intelligent</title>
-    <meta name="description" content="LifePulse, assistant santé intelligent en développement : analyse prédictive, journal intelligent et score vital (Vue.js, FastAPI, PostgreSQL)." />
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/pages/projets/lifepulse.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="LifePulse — Assistant Santé Intelligent" />
-    <meta property="og:description" content="LifePulse, assistant santé intelligent en développement : analyse prédictive, journal intelligent et score vital (Vue.js, FastAPI, PostgreSQL)." />
-    <meta property="og:url" content="https://sendoukm.github.io/pages/projets/lifepulse.html" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/lifepulse.css">
-</head>
-
-<body class="bg-mesh min-h-screen text-white overflow-x-hidden font-sans">
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="LifePulse — Assistant Santé Intelligent"
+  description="LifePulse, assistant santé intelligent en développement : analyse prédictive, journal intelligent et score vital (Vue.js, FastAPI, PostgreSQL)."
+  path="pages/projets/lifepulse.html"
+  css="assets/css/lifepulse.css"
+  bodyClass="bg-mesh min-h-screen text-white overflow-x-hidden font-sans"
+>
 <!-- Bouton Retour en haut à gauche -->
 <a href="../../index.html" class="group fixed top-6 left-6 z-50 glass p-3 rounded-xl backdrop-blur-sm border-teal-500/30 hover:border-teal-500/50 transition-all duration-300 hover:scale-105 glow-teal hover:glow-teal">
     <svg class="w-5 h-5 text-teal-400 group-hover:text-teal-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -107,7 +94,7 @@
 
 </div>
 
-<script src="../../assets/js/lifepulse.js"></script>
-
-</body>
-</html>
+<script>
+  import '../../../scripts/pages/lifepulse.js';
+</script>
+</BaseLayout>

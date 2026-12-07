@@ -1,37 +1,14 @@
-  <!DOCTYPE html>
-  <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sendouk Mohamed Portfolio</title>
-    <meta name="description" content="Portfolio de Mohamed Sendouk, développeur passionné de médecine et de HealthTech : parcours, compétences et projets (Java, PHP, Web, CTF, Game Jam)." />
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-    <link rel="canonical" href="https://sendoukm.github.io/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:title" content="Sendouk Mohamed Portfolio" />
-    <meta property="og:description" content="Portfolio de Mohamed Sendouk, développeur passionné de médecine et de HealthTech : parcours, compétences et projets (Java, PHP, Web, CTF, Game Jam)." />
-    <meta property="og:url" content="https://sendoukm.github.io/" />
-    <meta property="og:image" content="https://sendoukm.github.io/assets/img/og-cover.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    
-    
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="assets/css/index.css">
-  </head>
-  <body class="bg-gray-50 text-gray-800">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Sendouk Mohamed Portfolio"
+  description="Portfolio de Mohamed Sendouk, développeur passionné de médecine et de HealthTech : parcours, compétences et projets (Java, PHP, Web, CTF, Game Jam)."
+  path=""
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600&display=swap"
+  css="assets/css/index.css"
+  bodyClass="bg-gray-50 text-gray-800"
+>
     <!-- INTRO SCANNER 3D CORPS HUMAIN (Disparaît après le scan) -->
     <div id="bio-intro-3d" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center overflow-hidden transition-all duration-700 ease-out">
       
@@ -828,7 +805,8 @@ class="min-h-screen pt-24 flex flex-col justify-center items-center text-center 
 </footer>
 
 <!-- AOS JS -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="assets/js/index.js"></script>
-</body>
-</html>
+
+<script>
+  import '../scripts/pages/index.js';
+</script>
+</BaseLayout>

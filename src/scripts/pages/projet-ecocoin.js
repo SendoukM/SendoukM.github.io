@@ -1,3 +1,6 @@
+import AOS from '../lib/aos.js';
+import '../lib/modal.js';
+
     AOS.init({ duration: 1000, once: true, offset: 50 });
 
     /* --- SCRIPT 3D TILT EFFECT --- */
@@ -37,32 +40,4 @@
                 badge.style.transform = `perspective(1000px) translateZ(20px) rotateX(0) rotateY(0)`;
             }
         });
-    }
-
-    /* --- SCRIPT MODAL --- */
-    const modal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImage');
-
-    function openModal(src) {
-        modal.classList.remove('hidden');
-        void modal.offsetWidth; // Force reflow
-        modal.classList.remove('opacity-0');
-
-        setTimeout(() => {
-            modalImg.classList.remove('scale-95');
-            modalImg.classList.add('scale-100');
-        }, 50);
-        modalImg.src = src;
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-        modalImg.classList.remove('scale-100');
-        modalImg.classList.add('scale-95');
-        modal.classList.add('opacity-0');
-
-        setTimeout(() => {
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }, 300);
     }
