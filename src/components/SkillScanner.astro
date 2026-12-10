@@ -1,0 +1,150 @@
+---
+// « Scanner de compétences » : un corps humain hologramme dont chaque partie
+// correspond à une compétence, avec les projets qui la prouvent.
+// - Le contenu (boutons + fiches) est en HTML : il fonctionne même sans 3D.
+// - La 3D (Three.js + modèle ~1 Mo) ne se charge que quand la section devient visible.
+import { SKILLS } from '../data/skills.js';
+---
+<section id="scanner" class="bg-gray-50 py-10 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto" data-aos="fade-up">
+    <div class="section-wrapper mb-3">
+      <h3 class="section-title text-2xl sm:text-3xl font-semibold text-blue-800">
+        Scanner de compétences (역량 스캐너)
+      </h3>
+    </div>
+    <p class="text-center text-gray-600 text-sm sm:text-base mb-8 max-w-2xl mx-auto">
+      Chaque partie du corps correspond à une de mes compétences.
+      Cliquez sur un point lumineux ou sur un système pour voir ce que je sais faire et les projets qui le prouvent.
+    </p>
+
+    <div class="scanner-shell grid lg:grid-cols-[1.05fr_1fr] rounded-2xl overflow-hidden shadow-2xl bg-slate-950 text-slate-100 border border-cyan-500/20">
+      <!-- Scène 3D -->
+      <div id="scanner-stage" class="scanner-stage relative h-[440px] sm:h-[540px] overflow-hidden select-none">
+        <div class="absolute inset-0 opacity-[0.12] bg-[linear-gradient(to_right,#22d3ee_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <img id="scanner-poster" src="/assets/img/scanner-poster.webp" alt="Corps humain en hologramme du scanner de compétences"
+             class="absolute inset-0 w-full h-full object-contain transition-opacity duration-700" loading="lazy" decoding="async" />
+        <div id="scanner-canvas" class="absolute inset-0"></div>
+        <div id="scanner-hotspots" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Cadre HUD -->
+        <div class="absolute inset-3 border border-cyan-500/25 rounded-xl pointer-events-none">
+          <div class="absolute -top-px -left-px w-4 h-4 border-t-2 border-l-2 border-cyan-400"></div>
+          <div class="absolute -top-px -right-px w-4 h-4 border-t-2 border-r-2 border-cyan-400"></div>
+          <div class="absolute -bottom-px -left-px w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+          <div class="absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-cyan-400"></div>
+          <div class="absolute top-2 left-3 text-[10px] font-mono text-cyan-400 tracking-widest">BIO-SCANNER // COMPÉTENCES</div>
+          <div id="scanner-status" class="absolute bottom-2 left-3 text-[10px] font-mono text-cyan-300/80" role="status" aria-live="polite">EN ATTENTE…</div>
+          <div class="absolute bottom-2 right-3 text-[10px] font-mono text-cyan-300/60 hidden sm:block">↔ GLISSER POUR PIVOTER</div>
+        </div>
+      </div>
+
+      <!-- Panneau d'information -->
+      <div class="p-6 sm:p-8 flex flex-col">
+        <div role="tablist" aria-label="Systèmes du corps" class="flex flex-wrap gap-2 mb-6">
+          {SKILLS.map((s) => (
+            <button type="button" role="tab" id={`tab-${s.group}`} aria-controls={`panel-${s.group}`} aria-selected="false"
+                    data-group={s.group}
+                    class="scanner-tab inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-cyan-500/30 text-cyan-100 bg-cyan-500/5 hover:bg-cyan-500/15 transition">
+              <span aria-hidden="true">{s.icon}</span>{s.organ}
+            </button>
+          ))}
+        </div>
+
+        <!-- Fiche par défaut : vue d'ensemble -->
+        <div id="panel-intro" class="scanner-panel">
+          <p class="font-mono text-[11px] text-cyan-400 tracking-widest mb-2">ANALYSE COMPLÈTE</p>
+          <h4 class="text-xl font-bold mb-4">7 systèmes, 7 compétences</h4>
+          <ul class="space-y-2 text-sm">
+            {SKILLS.map((s) => (
+              <li class="flex items-baseline gap-2">
+                <span aria-hidden="true">{s.icon}</span>
+                <span class="text-slate-300">{s.organ}</span>
+                <span class="text-slate-500">→</span>
+                <span class="text-slate-100">{s.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {SKILLS.map((s) => (
+          <div id={`panel-${s.group}`} role="tabpanel" aria-labelledby={`tab-${s.group}`} class="scanner-panel hidden" data-group={s.group}>
+            <p class="font-mono text-[11px] text-amber-300 tracking-widest mb-2">
+              {s.icon} {s.organ.toUpperCase()} · {s.code}
+            </p>
+            <h4 class="text-xl sm:text-2xl font-bold mb-1">{s.title}</h4>
+            <p class="inline-block text-[11px] font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-2.5 py-0.5 mb-4">
+              {s.level}
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">{s.text}</p>
+            <p class="font-mono text-[11px] text-cyan-400 tracking-widest mb-2">PREUVES</p>
+            <ul class="space-y-2">
+              {s.proofs.map((p) => (
+                <li>
+                  <a href={p.href} class="group flex items-start gap-3 rounded-lg border border-white/10 bg-white/5 hover:bg-cyan-500/10 hover:border-cyan-400/40 px-3 py-2 transition">
+                    <span class="text-cyan-300 mt-0.5" aria-hidden="true">▸</span>
+                    <span>
+                      <span class="block text-sm font-semibold text-white group-hover:text-cyan-200">{p.label}</span>
+                      <span class="block text-xs text-slate-400">{p.detail}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <button type="button" id="scanner-reset" class="hidden mt-auto pt-6 self-start text-xs font-mono text-cyan-300 hover:text-white">
+          ← VUE D'ENSEMBLE
+        </button>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-gray-500 mt-3 text-right">
+      Modèle anatomique : <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" class="underline hover:text-gray-700" target="_blank" rel="noopener">BodyParts3D</a>,
+      © The Database Center for Life Science, licence CC BY 4.0 (simplifié pour le web).
+    </p>
+  </div>
+</section>
+
+<style>
+  .scanner-stage { touch-action: pan-y; cursor: grab; }
+  .scanner-stage:active { cursor: grabbing; }
+  .scanner-tab[aria-selected='true'] {
+    background: rgb(251 191 36 / 0.15);
+    border-color: rgb(251 191 36 / 0.7);
+    color: #fde68a;
+  }
+  :global(.scanner-hotspot) {
+    position: absolute; left: 0; top: 0;
+    width: 22px; height: 22px; margin: -11px 0 0 -11px;
+    border-radius: 9999px; pointer-events: auto; cursor: pointer;
+    background: radial-gradient(circle, #fde68a 0 3px, rgb(34 211 238 / 0.35) 4px 100%);
+    border: 1px solid rgb(34 211 238 / 0.8);
+    box-shadow: 0 0 12px rgb(34 211 238 / 0.8);
+    transition: transform .2s, background .2s;
+  }
+  :global(.scanner-hotspot::after) {
+    content: ''; position: absolute; inset: -6px; border-radius: 9999px;
+    border: 1px solid rgb(34 211 238 / 0.6); animation: scanner-ping 2s ease-out infinite;
+  }
+  :global(.scanner-hotspot:hover), :global(.scanner-hotspot.is-active) {
+    transform: scale(1.25);
+    background: radial-gradient(circle, #fff 0 3px, rgb(251 191 36 / 0.5) 4px 100%);
+    border-color: #fbbf24; box-shadow: 0 0 16px rgb(251 191 36 / 0.9);
+  }
+  :global(.scanner-hotspot span) {
+    position: absolute; left: 50%; bottom: 135%; transform: translateX(-50%);
+    white-space: nowrap; font: 600 11px/1 ui-monospace, monospace; color: #e0f2fe;
+    background: rgb(2 6 23 / 0.85); border: 1px solid rgb(34 211 238 / 0.4);
+    padding: 4px 6px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  :global(.scanner-hotspot:hover span), :global(.scanner-hotspot.is-active span) { opacity: 1; }
+  @keyframes scanner-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { :global(.scanner-hotspot::after) { animation: none; } }
+</style>
+
+<script>
+  import '../scripts/lib/skill-scanner.js';
+</script>
