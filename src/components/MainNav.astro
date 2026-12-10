@@ -1,0 +1,74 @@
+---
+// Barre de navigation des pages principales situées dans /pages/ (Portfolio d'apprentissage, Contact).
+// Une seule source : modifier ici met à jour toutes ces pages.
+interface Props {
+  /** Lien à mettre en évidence */
+  active?: 'portfolio' | 'contact';
+}
+
+const { active } = Astro.props;
+
+const links = [
+  { href: '../index.html#home', label: 'Accueil' },
+  { href: '../index.html#about', label: 'À propos' },
+  { href: '../index.html#experience', label: 'Parcours' },
+  { href: '../index.html#projects', label: 'Projets' },
+  { href: 'portfolioApp.html', label: "Portfolio d'apprentissage", short: 'Portfolio', key: 'portfolio' },
+  { href: 'contact.html', label: 'Contact', key: 'contact' },
+];
+const cv = '../assets/docs/cv/CV-Mohamed-Sendouk.pdf';
+const linkClass = (key?: string) => (key && key === active ? 'text-blue-700 hover:text-blue-800' : 'hover:text-blue-600');
+---
+<header class="fixed top-0 left-0 w-full bg-white shadow-sm z-50">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+    <!-- Nom à gauche -->
+    <h1 class="text-lg sm:text-xl md:text-2xl font-semibold text-blue-800 flex items-baseline space-x-2"
+        style="font-family: 'Montserrat', sans-serif;">
+      <span>Mohamed Sendouk</span>
+      <span class="text-blue-600 text-sm sm:text-base md:text-lg font-normal"
+            style="font-family: 'Noto Sans KR', sans-serif;">
+        (모하메드)
+      </span>
+    </h1>
+
+    <!-- Bouton burger mobile -->
+    <button id="navToggle"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-blue-700 hover:bg-gray-100 focus:outline-none">
+      <span class="sr-only">Ouvrir le menu</span>
+      <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <!-- Menu desktop -->
+    <ul class="hidden md:flex items-center space-x-4 lg:space-x-6 text-sm font-medium">
+      {links.map((l) => <li><a href={l.href} class={linkClass(l.key)}>{l.label}</a></li>)}
+      <li>
+        <a href={cv} download
+           class="px-3 py-2 lg:px-4 lg:py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition text-xs lg:text-sm whitespace-nowrap">
+          Télécharger CV
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200 bg-white">
+    <ul class="px-4 py-3 space-y-2 text-sm font-medium">
+      {links.map((l) => <li><a href={l.href} class={`block py-1 ${linkClass(l.key)}`}>{l.short ?? l.label}</a></li>)}
+      <li>
+        <a href={cv} download
+           class="mt-2 inline-block px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition text-sm">
+          Télécharger CV
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Ouverture / fermeture du menu mobile
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+</script>

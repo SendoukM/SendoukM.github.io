@@ -44,15 +44,6 @@ import AOS from '../lib/aos.js';
         });
     });
 
-    // Burger
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (navToggle && mobileMenu) {
-        navToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-
     function filterById(type) {
         const cards = document.querySelectorAll('.competence-card');
         const buttons = document.querySelectorAll('.type-btn');

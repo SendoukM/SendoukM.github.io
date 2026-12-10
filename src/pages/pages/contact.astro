@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import MainNav from '../../components/MainNav.astro';
 ---
 <BaseLayout
   title="Contact - Sendouk Mohamed"
@@ -13,34 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <div class="tech-bg" id="tech-bg"></div>
 
 <!-- Navbar (Fixée en haut) -->
-<header class="fixed w-full top-0 left-0 bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
-    <nav class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
-        <h1 class="text-xl md:text-2xl font-semibold text-blue-800 flex items-center gap-2" style="font-family: 'Montserrat', sans-serif;">
-            Mohamed Sendouk
-            <span class="text-blue-600 text-sm md:text-lg font-normal hidden sm:inline" style="font-family: 'Noto Sans KR', sans-serif;">(모하메드)</span>
-        </h1>
-
-        <!-- Menu Desktop -->
-        <ul class="hidden md:flex space-x-6 text-sm font-medium items-center">
-            <li><a href="../index.html#home" class="hover:text-blue-600 transition">Accueil</a></li>
-            <li><a href="../index.html#about" class="hover:text-blue-600 transition">À propos</a></li>
-            <li><a href="../index.html#experience" class="hover:text-blue-600 transition">Parcours</a></li>
-            <li><a href="../index.html#projects" class="hover:text-blue-600 transition">Projets</a></li>
-            <li><a href="portfolioApp.html" class="hover:text-blue-600 transition">Portfolio</a></li>
-            <li><a href="contact.html" class="text-blue-700 font-bold">Contact</a></li>
-            <li>
-                <a href="../assets/docs/cv/CV-Mohamed-Sendouk.pdf" download class="px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-                    CV
-                </a>
-            </li>
-        </ul>
-
-        <!-- Menu Mobile Button (Icone Burger simple) -->
-        <button class="md:hidden text-gray-600 focus:outline-none">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-    </nav>
-</header>
+<MainNav active="contact" />
 
 <!-- Hero Section -->
 <!-- CORRECTION ICI : mt-20 pour pousser sous la navbar, pt-12 pour l'espacement interne -->
