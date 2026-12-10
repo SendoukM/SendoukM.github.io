@@ -9,56 +9,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   css="assets/css/index.css"
   bodyClass="bg-gray-50 text-gray-800"
 >
-    <!-- INTRO SCANNER 3D CORPS HUMAIN (Disparaît après le scan) -->
-    <div id="bio-intro-3d" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center overflow-hidden transition-all duration-700 ease-out">
-      
-      <!-- Grille médicale en fond -->
-      <div class="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#22d3ee_1px,transparent_1px),linear-gradient(to_bottom,#22d3ee_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
-      
-      <!-- Halo lumineux central -->
-      <div class="absolute w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <!-- Cadre HUD + Modèle 3D -->
-      <div class="relative w-full max-w-md h-[420px] sm:h-[480px] flex items-center justify-center">
-        <!-- Coins du scanner -->
-        <div class="absolute inset-6 border border-cyan-500/30 rounded-2xl pointer-events-none">
-          <div class="absolute -top-1 -left-1 w-5 h-5 border-t-2 border-l-2 border-cyan-400"></div>
-          <div class="absolute -top-1 -right-1 w-5 h-5 border-t-2 border-r-2 border-cyan-400"></div>
-          <div class="absolute -bottom-1 -left-1 w-5 h-5 border-b-2 border-l-2 border-cyan-400"></div>
-          <div class="absolute -bottom-1 -right-1 w-5 h-5 border-b-2 border-r-2 border-cyan-400"></div>
-          
-          <div class="absolute top-3 left-4 text-[10px] font-mono text-cyan-400 tracking-widest">
-            BIO-SCANNER // V3.0
-          </div>
-          <div class="absolute top-3 right-4 text-[10px] font-mono text-rose-400 flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> 72 BPM
-          </div>
-        </div>
-        
-        <!-- Canvas Three.js du corps humain -->
-        <div id="intro-human-canvas" class="w-full h-full"></div>
-      </div>
-      
-      <!-- Barre de progression du scan en bas -->
-      <div class="relative z-10 w-72 sm:w-80 text-center space-y-2 mt-2">
-        <div class="flex justify-between text-xs font-mono text-cyan-300">
-          <span id="intro-status">INITIALISATION ANATOMIQUE...</span>
-          <span id="intro-percent">0%</span>
-        </div>
-        <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden border border-cyan-500/30">
-          <div id="intro-bar" class="h-full w-0 bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-100"></div>
-        </div>
-        <p class="text-[11px] font-mono text-slate-400 uppercase tracking-widest pt-1">
-          Mohamed Sendouk • HealthTech Portfolio
-        </p>
-      </div>
-      
-      <!-- Bouton pour passer l'intro si besoin -->
-      <button id="skip-intro" class="absolute bottom-6 right-6 text-xs font-mono text-slate-400 hover:text-cyan-400 border border-slate-700 hover:border-cyan-400 px-3 py-1.5 rounded-lg transition">
-        Passer l'intro →
-      </button>
-    </div>
-    
     <!-- NAVBAR responsive -->
     <header class="fixed w-full bg-white shadow-sm z-50">
       <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">

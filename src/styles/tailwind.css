@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Empêche le défilement horizontal parasite : les animations AOS (fade-left/right)
+   et quelques décorations dépassent du bord de l'écran avant d'être animées. */
+html,
+body {
+  overflow-x: clip;
+}
