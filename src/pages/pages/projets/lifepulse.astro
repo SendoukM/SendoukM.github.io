@@ -1,100 +1,41 @@
 ---
+// Page d'attente : LifePulse est en développement.
+// La vraie page est conservée en brouillon dans _lifepulse.astro.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 <BaseLayout
-  title="LifePulse — Assistant Santé Intelligent"
-  description="LifePulse, assistant santé intelligent en développement : analyse prédictive, journal intelligent et score vital (Vue.js, FastAPI, PostgreSQL)."
+  title="LifePulse — En cours de développement"
+  description="LifePulse, l'application santé de Mohamed Sendouk, est en cours de développement."
   path="pages/projets/lifepulse.html"
   css="assets/css/lifepulse.css"
   bodyClass="bg-mesh min-h-screen text-white overflow-x-hidden font-sans"
+  noindex
 >
-<!-- Bouton Retour en haut à gauche -->
-<a href="../../index.html" class="group fixed top-6 left-6 z-50 glass p-3 rounded-xl backdrop-blur-sm border-teal-500/30 hover:border-teal-500/50 transition-all duration-300 hover:scale-105 glow-teal hover:glow-teal">
-    <svg class="w-5 h-5 text-teal-400 group-hover:text-teal-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-    </svg>
-    <span class="sr-only">Retour au portfolio</span>
-</a>
+<main class="min-h-screen flex items-center justify-center px-6 py-16">
+  <div class="glass rounded-3xl p-10 md:p-14 max-w-xl w-full text-center">
+    <span class="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold px-5 py-2 rounded-full uppercase tracking-[0.2em] mb-8">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+      </span>
+      En cours de développement
+    </span>
 
-<!-- Orbes décoratifs -->
-<div class="absolute top-1/4 left-1/4 w-64 h-64 bg-teal-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
-<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+    <h1 class="text-5xl md:text-6xl font-black mb-6 tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-blue-400 to-teal-500">
+      LifePulse
+    </h1>
 
-<div class="relative z-10 container mx-auto px-6 py-16 max-w-6xl">
+    <p class="text-lg text-gray-300 mb-3">
+      🚧 Ce projet est en cours de développement.
+    </p>
+    <p class="text-gray-400 mb-10">
+      Sa page de présentation sera disponible prochainement.
+    </p>
 
-    <!-- Badge statut -->
-    <div class="mb-12 flex justify-center">
-            <span class="inline-flex items-center gap-2 bg-teal-500/10 border border-teal-500/30 text-teal-400 text-xs font-bold px-6 py-2 rounded-full uppercase tracking-[0.2em]">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
-                </span>
-                Développement en cours
-            </span>
-    </div>
-
-    <!-- Logo + Titre -->
-    <div class="text-center mb-16">
-        <!-- Zone pour ton logo généré -->
-        <div class="mb-8 flex justify-center">
-            <div class="w-40 h-40 bg-gradient-to-br from-teal-500/20 to-blue-500/20 rounded-3xl flex items-center justify-center glass glow-teal animate-pulse-slow">
-                <!-- Remplace par <img src="lifepulse_logo_texte.png" class="h-32 w-auto"> quand tu l'auras -->
-                <img src="../../assets/img/projets/lifepulse/life-pulse-app2.webp" class="h-32 w-auto">
-            </div>
-        </div>
-        <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-teal-400 via-blue-400 to-teal-500">
-            LifePulse
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-400 mb-12 font-light leading-relaxed max-w-3xl mx-auto">
-            L'avenir de votre <span class="text-teal-400 font-bold">santé connectée</span>.
-            Analyse prédictive, journal intelligent et score vital en temps réel.
-        </p>
-    </div>
-
-
-
-    <!-- Progress & Tech Stack -->
-    <div class="grid md:grid-cols-2 gap-12 mb-20">
-        <!-- Progress bar -->
-        <div class="glass p-8 rounded-3xl">
-            <div class="flex justify-between text-sm mb-4 text-gray-500 uppercase tracking-widest font-bold">
-                <span>Phase de développement</span>
-                <span>25%</span>
-            </div>
-            <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-teal-500 to-teal-400 w-[25%] shadow-[0_0_20px_rgba(20,184,166,0.5)] rounded-full transition-all duration-1000 animate-pulse-slow"></div>
-            </div>
-            <div class="mt-4 grid grid-cols-4 gap-2 text-xs text-gray-500">
-                <span>✅ Backend</span>
-                <span>🎨 UI/UX</span>
-                <span>🔄 IA</span>
-                <span>🚀 Déploiement</span>
-            </div>
-        </div>
-
-        <!-- Tech Stack -->
-        <div class="glass p-8 rounded-3xl">
-            <h3 class="text-teal-400 font-bold mb-6 uppercase tracking-wider text-lg">Tech Stack</h3>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm text-gray-400">
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> Vue.js + Tailwind</span>
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> FastAPI (Python)</span>
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> PostgreSQL</span>
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> OpenAI API</span>
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> PWA Ready</span>
-                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"></span> Privacy First</span>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Footer -->
-    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-full text-center text-[11px] text-gray-500 uppercase tracking-[0.4em] border-t border-white/5 pt-8">
-        Créer par SENDOUK Mohamed déploiement pour 2027
-    </div>
-
-</div>
-
-<script>
-  import '../../../scripts/pages/lifepulse.js';
-</script>
+    <a href="../../index.html#projects"
+       class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold transition">
+      ← Retour aux projets
+    </a>
+  </div>
+</main>
 </BaseLayout>

@@ -1,0 +1,35 @@
+---
+// Page affichée par GitHub Pages pour toute adresse qui n'existe pas.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MainNav from '../components/MainNav.astro';
+---
+<BaseLayout
+  title="Page introuvable - Mohamed Sendouk"
+  description="Cette page n'existe pas ou a été déplacée."
+  path="404.html"
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;700&display=swap"
+  bodyClass="bg-gradient-to-b from-white to-blue-50 text-gray-800 min-h-screen"
+  noindex
+>
+<style is:global>
+  body { font-family: 'Poppins', sans-serif; }
+</style>
+
+<MainNav />
+
+<main class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16">
+  <p class="text-7xl sm:text-8xl font-bold text-blue-800 mb-4" style="font-family: 'Montserrat', sans-serif;">404</p>
+  <h1 class="text-2xl sm:text-3xl font-semibold text-gray-900 mb-3">Page introuvable</h1>
+  <p class="text-gray-600 mb-10 max-w-md">
+    Cette page n'existe pas ou a été déplacée. Les projets et le parcours sont toujours accessibles depuis l'accueil.
+  </p>
+  <div class="flex flex-col sm:flex-row gap-3">
+    <a href="/" class="px-6 py-3 rounded-full bg-blue-700 text-white font-medium hover:bg-blue-800 transition">
+      Retour à l'accueil
+    </a>
+    <a href="/#projects" class="px-6 py-3 rounded-full border border-blue-700 text-blue-700 font-medium hover:bg-blue-50 transition">
+      Voir les projets
+    </a>
+  </div>
+</main>
+</BaseLayout>

@@ -11,7 +11,8 @@ interface Props {
 
 const { overlayClass, imgClass, alt } = Astro.props;
 ---
-<div id="imageModal" class={`fixed inset-0 z-[100] hidden flex items-center justify-center p-4 cursor-pointer ${overlayClass}`} onclick="closeModal()">
+<div id="imageModal" role="dialog" aria-modal="true" aria-label="Image agrandie — Échap pour fermer" tabindex="-1"
+     class={`fixed inset-0 z-[100] hidden flex items-center justify-center p-4 cursor-pointer focus:outline-none ${overlayClass}`} onclick="closeModal()">
   <img id="modalImage" src="" alt={alt} class={`max-w-full max-h-[90vh] transform scale-95 transition-transform duration-300 ${imgClass}`} />
   <slot />
 </div>

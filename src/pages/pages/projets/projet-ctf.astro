@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ImageModal from '../../../components/ImageModal.astro';
+const year = new Date().getFullYear();
 ---
 <BaseLayout
   title="Projet YGGAMES CTF - Mohamed Sendouk"
@@ -404,7 +405,7 @@ import ImageModal from '../../../components/ImageModal.astro';
     </div>
     <div class="w-full h-px bg-slate-800 mb-8 max-w-xs mx-auto"></div>
     <div class="text-sm text-slate-500">
-      © 2025 Mohamed Sendouk. Projet réalisé dans le cadre du BUT Informatique.
+      © {year} Mohamed Sendouk. Projet réalisé dans le cadre du BUT Informatique.
     </div>
   </div>
 </footer>

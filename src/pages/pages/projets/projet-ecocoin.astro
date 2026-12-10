@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ImageModal from '../../../components/ImageModal.astro';
+const year = new Date().getFullYear();
 ---
 <BaseLayout
   title="Projet EcoCoin - Mohamed Sendouk"
@@ -50,7 +51,7 @@ import ImageModal from '../../../components/ImageModal.astro';
                 </h1>
 
                 <p class="text-2xl text-slate-700 font-medium mb-4">
-                    Réalisation d'un site ecommerce en trinome (EcoCoin).
+                    Réalisation d'un site e-commerce en trinôme (EcoCoin).
                 </p>
                 <p class="text-slate-500 text-lg leading-relaxed mb-10 max-w-lg">
                     De la base de données SQL à l'interface utilisateur, en passant par une architecture MVC native stricte.
@@ -209,7 +210,7 @@ import ImageModal from '../../../components/ImageModal.astro';
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-1 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
-                        <span>Sécurisation des mots de passe (Hashage PHP).</span>
+                        <span>Sécurisation des mots de passe (hachage PHP).</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-1 w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
@@ -347,7 +348,7 @@ import ImageModal from '../../../components/ImageModal.astro';
         </div>
         <div class="w-full h-px bg-slate-800 mb-8 max-w-xs mx-auto"></div>
         <div class="text-sm text-slate-500">
-            © 2025 Mohamed Sendouk. Projet réalisé dans le cadre du BUT Informatique.
+            © {year} Mohamed Sendouk. Projet réalisé dans le cadre du BUT Informatique.
         </div>
     </div>
 </footer>

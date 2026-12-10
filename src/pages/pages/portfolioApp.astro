@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MainNav from '../../components/MainNav.astro';
+const year = new Date().getFullYear();
 ---
 <BaseLayout
   title="Portfolio d'Apprentissage - Sendouk Mohamed"
@@ -184,7 +185,7 @@ import MainNav from '../../components/MainNav.astro';
                         </a>
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Interface</h5>
+                                <h5>YGGAMES CTF – Interface</h5>
                                 <p>Interface web moderne avec badges, confettis et modes d’accessibilité.</p>
                                 <span class="badge">Web • CTF</span>
                             </article>
@@ -230,7 +231,7 @@ import MainNav from '../../components/MainNav.astro';
                         </a>
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF</h5>
+                                <h5>YGGAMES CTF</h5>
                                 <p>Plateforme complète à partir d’un besoin réel (événements CTF, joueurs, scores).</p>
                                 <span class="badge">Perso • CTF</span>
                             </article>
@@ -262,7 +263,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Accessibilité</h5>
+                                <h5>YGGAMES CTF – Accessibilité</h5>
                                 <p>Modes daltoniens, contrastes renforcés et multi‑langues sur l’interface.</p>
                                 <span class="badge">CTF • Accessibilité</span>
                             </article>
@@ -355,7 +356,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF</h5>
+                                <h5>YGGAMES CTF</h5>
                                 <p>Organisation des défis, scores et joueurs pour des performances correctes.</p>
                                 <span class="badge">CTF • Données</span>
                             </article>
@@ -384,7 +385,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Sécurité</h5>
+                                <h5>YGGAMES CTF – Sécurité</h5>
                                 <p>Mise en place de règles de sécurité, gestion des comptes et des scores.</p>
                                 <span class="badge">CTF • Sécurité</span>
                             </article>
@@ -470,7 +471,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Infra</h5>
+                                <h5>YGGAMES CTF – Infra</h5>
                                 <p>Plateforme CTFd conteneurisée avec reverse proxy et isolation réseau.</p>
                                 <span class="badge">CTF • Infra</span>
                             </article>
@@ -590,7 +591,7 @@ import MainNav from '../../components/MainNav.astro';
                         </a>
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Données</h5>
+                                <h5>YGGAMES CTF – Données</h5>
                                 <p>Protection des comptes joueurs et des scores dans la plateforme.</p>
                                 <span class="badge">CTF • Données</span>
                             </article>
@@ -674,7 +675,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Pilotage</h5>
+                                <h5>YGGAMES CTF – Pilotage</h5>
                                 <p>Gestion complète du projet : planification des releases, suivi des correctifs et déploiement.</p>
                                 <span class="badge">Perso • CTF</span>
                             </article>
@@ -758,7 +759,7 @@ import MainNav from '../../components/MainNav.astro';
                     <div class="project-evidence-grid">
                         <a href="projets/projet-ctf.html" class="project-link-full">
                             <article class="project-evidence-card">
-                                <h5>YGGAME CTF – Travail d’équipe</h5>
+                                <h5>YGGAMES CTF – Travail d’équipe</h5>
                                 <p>Organisation des tâches, discussions techniques et partage de ressources sécurité.</p>
                                 <span class="badge">CTF • Team</span>
                             </article>
@@ -789,7 +790,7 @@ import MainNav from '../../components/MainNav.astro';
             Étudiant en BUT Informatique – Parcours IAMSI, passionné par le développement, le médical et la cybersécurité.
         </p>
         <div class="flex gap-3 mb-6">
-            <a href="https://www.linkedin.com" class="bg-white rounded-full p-2 shadow hover:scale-110 transition-transform">
+            <a href="https://www.linkedin.com/in/mohamed-sendouk-912948337/" class="bg-white rounded-full p-2 shadow hover:scale-110 transition-transform">
                 <img src="../assets/img/icones/linkedin.png" class="w-4 h-4" alt="LinkedIn">
             </a>
             <a href="mailto:sendoukmohamed45@gmail.com" class="bg-white rounded-full p-2 shadow hover:scale-110 transition-transform">
@@ -800,7 +801,7 @@ import MainNav from '../../components/MainNav.astro';
             </a>
         </div>
         <p class="text-[11px] text-gray-400">
-            © 2026 Sendouk Mohamed. Tous droits réservés.
+            © {year} Sendouk Mohamed. Tous droits réservés.
         </p>
     </div>
 </footer>

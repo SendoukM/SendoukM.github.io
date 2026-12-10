@@ -1,35 +1,39 @@
 ---
-// Barre de navigation des pages principales situées dans /pages/ (Portfolio d'apprentissage, Contact).
+// Barre de navigation commune : Accueil, Portfolio d'apprentissage, Contact et page 404.
 // Une seule source : modifier ici met à jour toutes ces pages.
 interface Props {
   /** Lien à mettre en évidence */
   active?: 'portfolio' | 'contact';
+  /** true sur la page d'accueil : les liens de section défilent dans la page */
+  home?: boolean;
 }
 
-const { active } = Astro.props;
+const { active, home = false } = Astro.props;
+const h = home ? '' : '/'; // préfixe des ancres de l'accueil
 
+// Chemins absolus : la barre fonctionne depuis n'importe quelle page (y compris la page 404)
 const links = [
-  { href: '../index.html#home', label: 'Accueil' },
-  { href: '../index.html#about', label: 'À propos' },
-  { href: '../index.html#experience', label: 'Parcours' },
-  { href: '../index.html#projects', label: 'Projets' },
-  { href: 'portfolioApp.html', label: "Portfolio d'apprentissage", short: 'Portfolio', key: 'portfolio' },
-  { href: 'contact.html', label: 'Contact', key: 'contact' },
+  { href: `${h}#home`, label: 'Accueil' },
+  { href: `${h}#about`, label: 'À propos' },
+  { href: `${h}#experience`, label: 'Parcours' },
+  { href: `${h}#projects`, label: 'Projets' },
+  { href: '/pages/portfolioApp.html', label: "Portfolio d'apprentissage", short: 'Portfolio', key: 'portfolio' },
+  { href: '/pages/contact.html', label: 'Contact', key: 'contact' },
 ];
-const cv = '../assets/docs/cv/CV-Mohamed-Sendouk.pdf';
+const cv = '/assets/docs/cv/CV-Mohamed-Sendouk.pdf';
 const linkClass = (key?: string) => (key && key === active ? 'text-blue-700 hover:text-blue-800' : 'hover:text-blue-600');
 ---
 <header class="fixed top-0 left-0 w-full bg-white shadow-sm z-50">
   <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
-    <!-- Nom à gauche -->
-    <h1 class="text-lg sm:text-xl md:text-2xl font-semibold text-blue-800 flex items-baseline space-x-2"
-        style="font-family: 'Montserrat', sans-serif;">
+    <!-- Nom à gauche (lien vers l'accueil) -->
+    <a href={home ? '#home' : '/'} class="text-lg sm:text-xl md:text-2xl font-semibold text-blue-800 flex items-baseline space-x-2"
+       style="font-family: 'Montserrat', sans-serif;">
       <span>Mohamed Sendouk</span>
       <span class="text-blue-600 text-sm sm:text-base md:text-lg font-normal"
             style="font-family: 'Noto Sans KR', sans-serif;">
         (모하메드)
       </span>
-    </h1>
+    </a>
 
     <!-- Bouton burger mobile -->
     <button id="navToggle"

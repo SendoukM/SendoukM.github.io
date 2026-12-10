@@ -1,4 +1,5 @@
 import AOS from '../lib/aos.js';
+import '../lib/contact-form.js';
 
     AOS.init({ duration: 1000, once: true });
 

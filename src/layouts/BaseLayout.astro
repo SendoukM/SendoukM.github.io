@@ -12,10 +12,12 @@ interface Props {
   /** Feuille de style propre à la page, ex. "assets/css/contact.css" */
   css?: string;
   htmlClass?: string;
+  /** Empêche l'indexation par les moteurs de recherche */
+  noindex?: boolean;
   bodyClass?: string;
 }
 
-const { title, description, path, fonts, css, htmlClass, bodyClass } = Astro.props;
+const { title, description, path, fonts, css, htmlClass, bodyClass, noindex } = Astro.props;
 const site = 'https://sendoukm.github.io/';
 const url = site + path;
 ---
@@ -26,6 +28,7 @@ const url = site + path;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
   <link rel="canonical" href={url} />
   <meta property="og:type" content="website" />

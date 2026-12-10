@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ImageModal from '../../../components/ImageModal.astro';
+const year = new Date().getFullYear();
 ---
 <BaseLayout
   title="Projet Pokémon TCG - Mohamed Sendouk"
@@ -67,7 +68,7 @@ import ImageModal from '../../../components/ImageModal.astro';
       <div class="flex-1 w-full max-w-md relative" data-aos="zoom-in">
         <div class="absolute top-4 -right-4 w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl rotate-6 opacity-20 blur-sm"></div>
         <div class="holo-card rounded-2xl p-2 bg-white shadow-2xl border border-gray-100 transform rotate-[-3deg]">
-          <img src="../../assets/img/projets/pokemon-tcg/pokemon-trading-card.webp" alt="Pokémon TCG Interface" class="w-full h-auto rounded-xl">
+          <img src="../../assets/img/projets/pokemon-tcg/pokemon-trading-card.webp" alt="Logo Pokémon Trading Card Game" class="w-full h-auto rounded-xl">
         </div>
       </div>
     </div>
@@ -97,7 +98,7 @@ import ImageModal from '../../../components/ImageModal.astro';
       <div class="relative" data-aos="fade-left">
         <!-- Image en arrière plan décalée avec ONCLICK ajouté -->
         <div class="absolute -top-12 -right-8 w-48 h-auto z-20 transform rotate-6 hover:rotate-0 transition-transform duration-300 shadow-xl rounded-lg border-2 border-white">
-          <img loading="lazy" decoding="async" src="../../assets/img/projets/pokemon-tcg/plateau-pokemon.webp" alt="Aperçu du jeu" class="rounded-md w-full cursor-pointer hover:scale-105 transition-transform" onclick="openModal(this.src)">
+          <img loading="lazy" decoding="async" src="../../assets/img/projets/pokemon-tcg/plateau-pokemon.webp" alt="Plateau de jeu Pokémon TCG" class="rounded-md w-full cursor-pointer hover:scale-105 transition-transform" onclick="openModal(this.src)">
         </div>
 
         <div class="holo-card bg-white p-4 rounded-xl border border-gray-100 relative z-10">
@@ -144,7 +145,7 @@ import ImageModal from '../../../components/ImageModal.astro';
         </div>
         <!-- Image intégrée avec ONCLICK ajouté -->
         <div class="rounded-lg overflow-hidden border border-gray-200">
-          <img loading="lazy" decoding="async" src="../../assets/img/projets/pokemon-tcg/ihm-plateau-pokemon.webp" alt="Interface Graphique JavaFX" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openModal(this.src)">
+          <img loading="lazy" decoding="async" src="../../assets/img/projets/pokemon-tcg/ihm-plateau-pokemon.webp" alt="Interface JavaFX du plateau Pokémon TCG" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="openModal(this.src)">
         </div>
       </div>
 
@@ -347,7 +348,7 @@ import ImageModal from '../../../components/ImageModal.astro';
       </a>
     </div>
     <div class="mt-12 text-gray-500 text-sm">
-      © 2025 Mohamed Sendouk. Tous droits réservés.
+      © {year} Mohamed Sendouk. Tous droits réservés.
     </div>
   </div>
 </footer>

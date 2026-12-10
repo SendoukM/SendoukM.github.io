@@ -10,10 +10,3 @@ import AOS from '../lib/aos.js';
   scrollToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  
-  // Menu mobile
-  const navToggle = document.getElementById('navToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  navToggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-  });
