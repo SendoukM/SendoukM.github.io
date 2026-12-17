@@ -147,6 +147,165 @@ const year = new Date().getFullYear();
   </div>
 </div>
 
+<!-- PARCOURS / TIMELINE -->
+<section id="experience" class="bg-white py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="section-wrapper mb-10" data-aos="fade-up">
+      <h3 class="section-title text-2xl sm:text-3xl font-semibold text-blue-800">
+        Mon Parcours (경력)
+      </h3>
+    </div>
+    
+    <div class="timeline-container">
+      <div class="timeline-line hidden sm:block"></div>
+      
+      <!-- Item 1 : la suite (à venir) -->
+      <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-right" data-aos="fade-left">
+        <div class="hidden sm:block"></div>
+        <div class="relative">
+          <div class="timeline-dot hidden sm:block" style="top: 30px; border-color: #fbbf24;"></div>
+          <div class="timeline-connector hidden sm:block"></div>
+          <div class="timeline-card coming-soon">
+            <span class="coming-soon-badge">⏳ À venir</span>
+            <div class="flex gap-4 mb-4">
+              <div class="timeline-icon">🚀</div>
+              <div class="flex-1">
+                <span class="timeline-badge"
+                style="background: linear-gradient(135deg,#fef3c7 0%,#fde68a 100%); color:#92400e; border-color:#fbbf24;">
+                2027 — ????
+              </span>
+              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">
+                Et après le BUT ?
+              </h4>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">Poursuite d'études ou premier poste</p>
+            </div>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed italic">
+            En réflexion : continuer là où le développement rencontre la santé, que ce soit en master (bio-informatique, e-santé) ou en entreprise.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs">
+            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Bioinformatique</span>
+            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Data Science</span>
+            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Santé</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Item 2 : Stage GCSMS-ISI à Grabels (ANIMÉ) -->
+    <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-left" data-aos="fade-right">
+      <div class="relative text-right sm:text-right">
+        <div class="timeline-dot hidden sm:block" style="top: 30px; border-color: #3b82f6;"></div>
+        <div class="timeline-connector hidden sm:block"></div>
+        
+        <div class="timeline-card border-2 border-blue-400 bg-gradient-to-br from-blue-50/70 to-white overflow-visible transition-all duration-300 hover:shadow-2xl">
+          <!-- Indicateur animé "Validé" -->
+          <div class="absolute -top-3 -left-3 z-30">
+            <span class="flex h-6 w-6 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-6 w-6 bg-blue-600 items-center justify-center text-[10px] text-white font-bold shadow-lg">✓</span>
+            </span>
+          </div>
+          
+          <span class="coming-soon-badge bg-blue-600 shadow-[0_0_15px_rgba(59,130,246,0.5)]">💼 Expérience Pro</span>
+          
+          <div class="flex gap-4 mb-4">
+            <!-- Remplacement de l'emoji par l'image -->
+            <img loading="lazy" decoding="async" src="assets/img/parcours/GCSMS-LOGO.jpeg" alt="Logo GCSMS-ISI"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
+            <div class="flex-1 text-left">
+              <span class="timeline-badge bg-blue-100 text-blue-800 border-blue-200">
+                2026 — Stage validé
+              </span>
+              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">Développeur WEBDEV/WINDEV (Stagiaire)</h4>
+              <p class="text-xs sm:text-sm font-semibold text-blue-600 uppercase tracking-wider mt-1">GCSMS-ISI • Grabels</p>
+            </div>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed text-left border-l-2 border-blue-300 pl-3 mb-4">
+            Immersion professionnelle et développement intensif au pôle informatique du <strong>GCSMS-ISI à Grabels</strong>. Contributions majeures à l'évolution de la solution SaaS <strong>ISI-CARE</strong> (refactorisation d'architecture et nouveaux modules).
+          </p>
+          
+          <div class="flex flex-wrap gap-2 mt-4 text-[10px] uppercase font-bold tracking-tighter text-left">
+            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">SaaS ISI-CARE</span>
+            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Fullstack</span>
+            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Health-Tech</span>
+            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Grabels</span>
+          </div>
+        </div>
+      </div>
+      <div class="hidden sm:block"></div>
+    </div>
+    
+    <!-- Item 3 : BUT Informatique -->
+    <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-right" data-aos="fade-left">
+      <div class="hidden sm:block"></div>
+      <div class="relative">
+        <div class="timeline-dot hidden sm:block" style="top: 30px;"></div>
+        <div class="timeline-connector hidden sm:block"></div>
+        <div class="timeline-card">
+          <div class="flex gap-4 mb-4">
+            <img loading="lazy" decoding="async" src="assets/img/parcours/iut.jpg" alt="Logo IUT"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
+            <div class="flex-1">
+              <span class="timeline-badge">Sept. 2024 — Présent</span>
+              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">BUT Informatique</h4>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">IUT Montpellier-Sète</p>
+            </div>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            Actuellement en BUT3, Parcours IAMSI : Java OO, C bas niveau, BDD MySQL, outils interactifs, systèmes/réseaux, virtualisation, conteneurisation, automatisation, gestion de projet Agile.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4 text-xs">
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">JavaFX</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">SQL</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">PL/SQL</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Gestion de projet</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Java</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">HTML / CSS / JS</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">IA</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Langage C</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Item 4 : Baccalauréat -->
+    <div class="grid sm:grid-cols-2 gap-8 items-center timeline-item-left" data-aos="fade-right">
+      <div class="relative text-right sm:text-right">
+        <div class="timeline-dot hidden sm:block" style="top: 30px;"></div>
+        <div class="timeline-connector hidden sm:block"></div>
+        <div class="timeline-card">
+          <div class="flex gap-4 mb-4">
+            <img loading="lazy" decoding="async" src="assets/img/parcours/lycee.jpeg" alt="Logo Lycée"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
+            <div class="flex-1 text-left sm:text-left">
+              <span class="timeline-badge">Sept. 2021 — Juin 2024</span>
+              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">Baccalauréat Technologique</h4>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">Lycée - STI2D - Martigues • France</p>
+            </div>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-3">
+            Spécialités SIN (Systèmes d'Information et Numérique)
+          </p>
+          <div class="mb-4">
+            <p class="text-xs font-semibold text-gray-600">
+              Niveau : 13,9, Mention Assez Bien
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">SIN</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Mathématiques</span>
+            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Physique</span>
+          </div>
+        </div>
+      </div>
+      <div class="hidden sm:block"></div>
+    </div>
+    
+  </div>
+</div>
+</section>
+
 <!-- LES PROJETS -->
 <section id="projects" class="bg-gradient-to-b from-gray-50 to-white py-20 sm:py-28 relative overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-br from-blue-500/3 via-transparent to-indigo-500/3"></div>
@@ -385,165 +544,6 @@ const year = new Date().getFullYear();
 
 <!-- MES DERNIERS PROJETS GITHUB -->
 <GithubProjects />
-
-<!-- PARCOURS / TIMELINE -->
-<section id="experience" class="bg-white py-16 sm:py-20">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="section-wrapper mb-10" data-aos="fade-up">
-      <h3 class="section-title text-2xl sm:text-3xl font-semibold text-blue-800">
-        Mon Parcours (경력)
-      </h3>
-    </div>
-    
-    <div class="timeline-container">
-      <div class="timeline-line hidden sm:block"></div>
-      
-      <!-- Item 1 : la suite (à venir) -->
-      <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-right" data-aos="fade-left">
-        <div class="hidden sm:block"></div>
-        <div class="relative">
-          <div class="timeline-dot hidden sm:block" style="top: 30px; border-color: #fbbf24;"></div>
-          <div class="timeline-connector hidden sm:block"></div>
-          <div class="timeline-card coming-soon">
-            <span class="coming-soon-badge">⏳ À venir</span>
-            <div class="flex gap-4 mb-4">
-              <div class="timeline-icon">🚀</div>
-              <div class="flex-1">
-                <span class="timeline-badge"
-                style="background: linear-gradient(135deg,#fef3c7 0%,#fde68a 100%); color:#92400e; border-color:#fbbf24;">
-                2027 — ????
-              </span>
-              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">
-                Et après le BUT ?
-              </h4>
-              <p class="text-xs sm:text-sm text-gray-600 mt-1">Poursuite d'études ou premier poste</p>
-            </div>
-          </div>
-          <p class="text-gray-700 text-sm leading-relaxed italic">
-            En réflexion : continuer là où le développement rencontre la santé, que ce soit en master (bio-informatique, e-santé) ou en entreprise.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4 text-xs">
-            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Bioinformatique</span>
-            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Data Science</span>
-            <span class="bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">Santé</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Item 2 : Stage GCSMS-ISI à Grabels (ANIMÉ) -->
-    <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-left" data-aos="fade-right">
-      <div class="relative text-right sm:text-right">
-        <div class="timeline-dot hidden sm:block" style="top: 30px; border-color: #3b82f6;"></div>
-        <div class="timeline-connector hidden sm:block"></div>
-        
-        <div class="timeline-card border-2 border-blue-400 bg-gradient-to-br from-blue-50/70 to-white overflow-visible transition-all duration-300 hover:shadow-2xl">
-          <!-- Indicateur animé "Validé" -->
-          <div class="absolute -top-3 -left-3 z-30">
-            <span class="flex h-6 w-6 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-6 w-6 bg-blue-600 items-center justify-center text-[10px] text-white font-bold shadow-lg">✓</span>
-            </span>
-          </div>
-          
-          <span class="coming-soon-badge bg-blue-600 shadow-[0_0_15px_rgba(59,130,246,0.5)]">💼 Expérience Pro</span>
-          
-          <div class="flex gap-4 mb-4">
-            <!-- Remplacement de l'emoji par l'image -->
-            <img loading="lazy" decoding="async" src="assets/img/parcours/GCSMS-LOGO.jpeg" alt="Logo GCSMS-ISI"
-            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
-            <div class="flex-1 text-left">
-              <span class="timeline-badge bg-blue-100 text-blue-800 border-blue-200">
-                2026 — Stage validé
-              </span>
-              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">Développeur WEBDEV/WINDEV (Stagiaire)</h4>
-              <p class="text-xs sm:text-sm font-semibold text-blue-600 uppercase tracking-wider mt-1">GCSMS-ISI • Grabels</p>
-            </div>
-          </div>
-          <p class="text-gray-700 text-sm leading-relaxed text-left border-l-2 border-blue-300 pl-3 mb-4">
-            Immersion professionnelle et développement intensif au pôle informatique du <strong>GCSMS-ISI à Grabels</strong>. Contributions majeures à l'évolution de la solution SaaS <strong>ISI-CARE</strong> (refactorisation d'architecture et nouveaux modules).
-          </p>
-          
-          <div class="flex flex-wrap gap-2 mt-4 text-[10px] uppercase font-bold tracking-tighter text-left">
-            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">SaaS ISI-CARE</span>
-            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Fullstack</span>
-            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Health-Tech</span>
-            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded border border-blue-200">Grabels</span>
-          </div>
-        </div>
-      </div>
-      <div class="hidden sm:block"></div>
-    </div>
-    
-    <!-- Item 3 : BUT Informatique -->
-    <div class="grid sm:grid-cols-2 gap-8 mb-16 items-center timeline-item-right" data-aos="fade-left">
-      <div class="hidden sm:block"></div>
-      <div class="relative">
-        <div class="timeline-dot hidden sm:block" style="top: 30px;"></div>
-        <div class="timeline-connector hidden sm:block"></div>
-        <div class="timeline-card">
-          <div class="flex gap-4 mb-4">
-            <img loading="lazy" decoding="async" src="assets/img/parcours/iut.jpg" alt="Logo IUT"
-            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
-            <div class="flex-1">
-              <span class="timeline-badge">Sept. 2024 — Présent</span>
-              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">BUT Informatique</h4>
-              <p class="text-xs sm:text-sm text-gray-600 mt-1">IUT Montpellier-Sète</p>
-            </div>
-          </div>
-          <p class="text-gray-700 text-sm leading-relaxed">
-            Actuellement en BUT3, Parcours IAMSI : Java OO, C bas niveau, BDD MySQL, outils interactifs, systèmes/réseaux, virtualisation, conteneurisation, automatisation, gestion de projet Agile.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4 text-xs">
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">JavaFX</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">SQL</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">PL/SQL</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Gestion de projet</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Java</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">HTML / CSS / JS</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">IA</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Langage C</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Item 4 : Baccalauréat -->
-    <div class="grid sm:grid-cols-2 gap-8 items-center timeline-item-left" data-aos="fade-right">
-      <div class="relative text-right sm:text-right">
-        <div class="timeline-dot hidden sm:block" style="top: 30px;"></div>
-        <div class="timeline-connector hidden sm:block"></div>
-        <div class="timeline-card">
-          <div class="flex gap-4 mb-4">
-            <img loading="lazy" decoding="async" src="assets/img/parcours/lycee.jpeg" alt="Logo Lycée"
-            class="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border-2 border-blue-200 shadow-md" />
-            <div class="flex-1 text-left sm:text-left">
-              <span class="timeline-badge">Sept. 2021 — Juin 2024</span>
-              <h4 class="font-bold text-lg sm:text-xl text-gray-900 mt-2">Baccalauréat Technologique</h4>
-              <p class="text-xs sm:text-sm text-gray-600 mt-1">Lycée - STI2D - Martigues • France</p>
-            </div>
-          </div>
-          <p class="text-gray-700 text-sm leading-relaxed mb-3">
-            Spécialités SIN (Systèmes d'Information et Numérique)
-          </p>
-          <div class="mb-4">
-            <p class="text-xs font-semibold text-gray-600">
-              Niveau : 13,9, Mention Assez Bien
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">SIN</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Mathématiques</span>
-            <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full">Physique</span>
-          </div>
-        </div>
-      </div>
-      <div class="hidden sm:block"></div>
-    </div>
-    
-  </div>
-</div>
-</section>
 
 <!-- Bouton scroll to top -->
 <div id="scrollToTop">
