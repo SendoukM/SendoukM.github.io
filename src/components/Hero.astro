@@ -1,0 +1,198 @@
+---
+// Premier écran : hologramme « santé connectée » (puce à croix médicale, circuits, arc lumineux).
+// Tout est dessiné en SVG/CSS : aucune image externe, léger et animé.
+
+// --- Circuits générés autour de la puce (centre 320,300 ; puce de 70 px) ---
+const C = { x: 320, y: 300 }, H = 35;
+const traces = [];
+const side = (dir) => {
+  // dir : 'left' | 'right' | 'top'
+  const offs = [-24, -12, 0, 12, 24];
+  offs.forEach((o, i) => {
+    const len1 = 18 + (i % 2) * 14;
+    const diag = 16 + ((i * 7) % 3) * 10;
+    const len2 = 40 + ((i * 13) % 4) * 22;
+    const bend = o === 0 ? 0 : Math.sign(o);
+    let d, end;
+    if (dir === 'left' || dir === 'right') {
+      const s = dir === 'left' ? -1 : 1;
+      const x0 = C.x + s * H, y0 = C.y + o;
+      const x1 = x0 + s * len1, x2 = x1 + s * diag, y2 = y0 + bend * diag, x3 = x2 + s * len2;
+      d = `M${x0} ${y0} H${x1} L${x2} ${y2} H${x3}`;
+      end = [x3, y2];
+    } else {
+      const x0 = C.x + o, y0 = C.y - H;
+      const y1 = y0 - len1, y2 = y1 - diag, x2 = x0 + bend * diag, y3 = y2 - len2 * 0.8;
+      d = `M${x0} ${y0} V${y1} L${x2} ${y2} V${y3}`;
+      end = [x2, y3];
+    }
+    traces.push({ d, end, delay: ((traces.length * 0.37) % 3).toFixed(2) });
+  });
+};
+side('left'); side('right'); side('top');
+// broches de la puce
+const pins = [];
+for (const o of [-24, -12, 0, 12, 24]) {
+  pins.push(`M${C.x - H - 6} ${C.y + o} H${C.x - H}`, `M${C.x + H} ${C.y + o} H${C.x + H + 6}`, `M${C.x + o} ${C.y - H - 6} V${C.y - H}`, `M${C.x + o} ${C.y + H} V${C.y + H + 6}`);
+}
+---
+<section id="home" class="hero relative min-h-screen overflow-hidden flex items-center pt-20 pb-10">
+  <!-- Fond : bleu profond, flou de profondeur, halos -->
+  <div class="hero-bg absolute inset-0" aria-hidden="true">
+    <div class="blob blob-figure"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <span class="bokeh" style="left:12%;top:22%;width:90px;height:90px"></span>
+    <span class="bokeh" style="left:78%;top:14%;width:60px;height:60px"></span>
+    <span class="bokeh" style="left:88%;top:70%;width:120px;height:120px"></span>
+    <span class="bokeh" style="left:6%;top:78%;width:70px;height:70px"></span>
+  </div>
+
+  <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_1.15fr] gap-6 lg:gap-4 items-center">
+    <!-- Texte -->
+    <div class="order-2 lg:order-1 text-white">
+      <p class="hero-kicker">DÉVELOPPEUR · SANTÉ CONNECTÉE</p>
+      <h1 class="hero-name">Mohamed<br />Sendouk</h1>
+      <p class="hero-ko" lang="ko">모하메드</p>
+      <p class="hero-tagline">
+        Je développe des logiciels au service de la santé.<br class="hidden sm:block" />
+        Étudiant en BUT3 informatique, futur Master Bio-Informatique.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="#projects" class="hero-btn hero-btn-main">Voir mes projets <span aria-hidden="true">→</span></a>
+        <a href="assets/docs/cv/CV-Mohamed-Sendouk.pdf" download class="hero-btn hero-btn-ghost">Télécharger mon CV</a>
+      </div>
+      <p class="hero-meta">IUT Montpellier-Sète · Montpellier, France</p>
+    </div>
+
+    <!-- Hologramme -->
+    <div class="order-1 lg:order-2 relative" aria-hidden="true">
+      <svg class="holo w-full h-auto" viewBox="0 0 640 520" role="presentation">
+        <defs>
+          <linearGradient id="h-arc" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff6ad5" />
+            <stop offset=".5" stop-color="#a78bfa" />
+            <stop offset="1" stop-color="#5ee7ff" />
+          </linearGradient>
+          <radialGradient id="h-halo">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".9" />
+            <stop offset=".35" stop-color="#a5f3fc" stop-opacity=".45" />
+            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          </radialGradient>
+          <filter id="h-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.2" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="h-soft"><feGaussianBlur stdDeviation="1.2" /></filter>
+        </defs>
+
+        <!-- halo et sol lumineux -->
+        <ellipse cx="320" cy="300" rx="170" ry="150" fill="url(#h-halo)" opacity=".55" />
+        <ellipse cx="320" cy="440" rx="190" ry="22" fill="#a5f3fc" opacity=".18" />
+
+        <!-- arcs -->
+        <path class="arc-main" d="M110 300 A210 210 0 0 1 530 300" fill="none" stroke="url(#h-arc)" stroke-width="4" stroke-linecap="round" filter="url(#h-glow)" />
+        <path d="M140 300 A180 180 0 0 1 500 300" fill="none" stroke="#bff6ff" stroke-width="1" stroke-dasharray="2 7" opacity=".6" />
+        <path class="arc-scan" d="M110 300 A210 210 0 0 1 530 300" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" filter="url(#h-glow)" />
+
+        <!-- circuits -->
+        <g fill="none" stroke="#bdf4ff" stroke-width="1.6" opacity=".85" filter="url(#h-glow)">
+          {traces.map((t) => <path d={t.d} />)}
+        </g>
+        <g fill="none" stroke="#ffffff" stroke-width="2.2" filter="url(#h-glow)">
+          {traces.map((t) => <path class="pulse" d={t.d} style={`animation-delay:${t.delay}s`} />)}
+        </g>
+        <g fill="#e6fbff" filter="url(#h-glow)">
+          {traces.map((t) => <circle class="node" cx={t.end[0]} cy={t.end[1]} r="3.2" style={`animation-delay:${t.delay}s`} />)}
+        </g>
+
+        <!-- puce + croix -->
+        <g filter="url(#h-glow)">
+          <path d={pins.join(' ')} stroke="#d8f8ff" stroke-width="2" />
+          <rect x="285" y="265" width="70" height="70" rx="8" fill="#1d4f8f" fill-opacity=".55" stroke="#e0fbff" stroke-width="2.2" />
+          <rect x="293" y="273" width="54" height="54" rx="5" fill="#ffffff" fill-opacity=".1" stroke="#a5f3fc" stroke-width="1" />
+          <path class="cross" d="M312 281h16v11h11v16h-11v11h-16v-11h-11v-16h11z" fill="#ffffff" />
+        </g>
+
+        <!-- éléments flottants (HUD) -->
+        <g class="float f1" stroke="#cdf6ff" fill="none" stroke-width="1.4" filter="url(#h-soft)">
+          <polygon points="58,160 82,146 106,160 106,188 82,202 58,188" opacity=".7" />
+          <path d="M74 158 C90 166 74 180 90 188 M90 158 C74 166 90 180 74 188 M76 166 H88 M76 180 H88" />
+        </g>
+        <g class="float f2" stroke="#cdf6ff" fill="none" stroke-width="1.4" filter="url(#h-soft)">
+          <polygon points="530,130 554,116 578,130 578,158 554,172 530,158" opacity=".7" />
+          <path d="M542 150 L548 140 L554 146 L560 134 L566 144" />
+        </g>
+        <g class="float f3" stroke="#cdf6ff" fill="none" stroke-width="1.4" opacity=".85">
+          <path d="M150 330 v14 h18 v-14 M159 318 v18 M153 330 l6 6 6-6" />
+          <path d="M470 330 v14 h18 v-14 M479 318 v18 M473 330 l6 6 6-6" />
+        </g>
+        <g class="float f2" opacity=".8">
+          <rect x="452" y="372" width="7" height="22" fill="#a5f3fc" /><rect x="463" y="362" width="7" height="32" fill="#a5f3fc" />
+          <rect x="474" y="378" width="7" height="16" fill="#a5f3fc" /><rect x="485" y="356" width="7" height="38" fill="#a5f3fc" />
+          <rect x="496" y="368" width="7" height="26" fill="#a5f3fc" />
+        </g>
+        <g class="float f1" stroke="#cdf6ff" fill="none" stroke-width="1.3" opacity=".8">
+          <circle cx="560" cy="250" r="14" /><path d="M556 246 a5 5 0 1 1 0.1 0 M563 253 l5 5" />
+          <path d="M80 250 h20 l4 -10 6 22 5 -12 h20" />
+        </g>
+        <g class="float f3" fill="#d8f8ff" opacity=".7">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <rect x={170 + i * 5} y={150 + (i % 3) * 4} width="2" height={18 - (i % 3) * 4} />)}
+        </g>
+        <g font-family="ui-monospace, monospace" font-size="10" fill="#dff7ff" opacity=".75">
+          <text x="120" y="112">HR 72 bpm</text>
+          <text x="470" y="96">SpO₂ 98 %</text>
+          <text x="300" y="470" class="hidden sm:block">&lt;/&gt; code · santé</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(ellipse 70% 60% at 62% 48%, #b4cdea 0%, #7aa0cf 28%, #3a68a8 58%, #17305f 88%, #0f2147 100%);
+    color: #fff;
+  }
+  .blob { position: absolute; border-radius: 9999px; filter: blur(60px); }
+  .blob-figure { left: 52%; top: 8%; width: 34%; height: 95%; background: #2f63ad; opacity: .55; border-radius: 45% 45% 30% 30%; }
+  .blob-a { left: -8%; top: 30%; width: 45%; height: 60%; background: #1e3f7a; opacity: .7; }
+  .blob-b { right: -10%; top: -10%; width: 40%; height: 50%; background: #c7dbf2; opacity: .35; }
+  .bokeh { position: absolute; border-radius: 9999px; background: #e0efff; opacity: .16; filter: blur(14px); }
+
+  .hero-kicker { font: 500 12px/1 ui-monospace, 'IBM Plex Mono', monospace; letter-spacing: .22em; color: #bfe9ff; }
+  .hero-name {
+    font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: .98; margin: .9rem 0 .2rem;
+    text-shadow: 0 6px 40px rgba(10, 30, 70, .45);
+  }
+  .hero-ko { font-family: 'Noto Sans KR', sans-serif; font-size: 1.1rem; letter-spacing: .4em; color: #cfe7ff; opacity: .85; }
+  .hero-tagline { margin-top: 1.4rem; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.65; color: #e3eefb; max-width: 34rem; }
+  .hero-meta { margin-top: 1.6rem; font-size: .8rem; color: #b9cfe9; }
+  .hero-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: .7rem; font-weight: 600; font-size: .95rem; transition: transform .2s, background .2s, box-shadow .2s; }
+  .hero-btn-main { background: #fff; color: #163a73; box-shadow: 0 10px 30px rgba(8, 25, 60, .35); }
+  .hero-btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(8, 25, 60, .45); }
+  .hero-btn-ghost { border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; backdrop-filter: blur(6px); background: rgba(255, 255, 255, .08); }
+  .hero-btn-ghost:hover { background: rgba(255, 255, 255, .18); }
+
+  .holo { max-height: 70vh; }
+  .pulse { stroke-dasharray: 10 260; stroke-dashoffset: 270; animation: pulse 3s linear infinite; }
+  @keyframes pulse { to { stroke-dashoffset: 0; } }
+  .node { animation: node 3s ease-in-out infinite; }
+  @keyframes node { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .arc-scan { stroke-dasharray: 40 700; animation: scan 5s ease-in-out infinite; }
+  @keyframes scan { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: -660; } }
+  .cross { transform-origin: 320px 300px; animation: beat 1.6s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.08); } 24% { transform: scale(1); } 36% { transform: scale(1.05); } }
+  .float { animation: float 6s ease-in-out infinite; }
+  .f2 { animation-duration: 7.5s; animation-delay: -2s; }
+  .f3 { animation-duration: 9s; animation-delay: -4s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 1023px) { .holo { max-height: 42vh; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse, .node, .arc-scan, .cross, .float { animation: none; }
+    .pulse, .arc-scan { opacity: 0; }
+  }
+</style>

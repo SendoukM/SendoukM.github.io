@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MainNav from '../components/MainNav.astro';
+import Hero from '../components/Hero.astro';
 import GithubProjects from '../components/GithubProjects.astro';
 const year = new Date().getFullYear();
 ---
@@ -8,43 +9,14 @@ const year = new Date().getFullYear();
   title="Sendouk Mohamed Portfolio"
   description="Portfolio de Mohamed Sendouk, développeur passionné de médecine et de HealthTech : parcours, compétences et projets (Java, PHP, Web, CTF, Game Jam)."
   path=""
-  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600&display=swap"
+  fonts="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+KR:wght@400;600&family=Montserrat:wght@500;600;800&display=swap"
   css="assets/css/index.css"
   bodyClass="bg-gray-50 text-gray-800"
 >
     <MainNav home />
 
-<!-- HERO -->
-<section id="home"
-data-aos="fade-up"
-class="min-h-screen pt-24 flex flex-col justify-center items-center text-center bg-gradient-to-b from-white to-blue-50 relative">
-<h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-blue-800 mb-4">
-  Bonjour (안녕하세요) !
-</h1>
-<p class="text-lg sm:text-xl text-gray-600 mb-6 px-4">
-  Étudiant en informatique, intéressé par les applications dans le domaine médical
-</p>
-<div class="space-x-0 sm:space-x-4 space-y-3 sm:space-y-0 flex flex-col sm:block">
-  <a href="#projects"
-  class="inline-flex items-center gap-2 px-6 py-2 rounded-full
-  bg-blue-700 text-white text-sm font-medium
-  shadow-sm hover:shadow-md
-  hover:bg-blue-800
-  transition-all duration-200">
-  Voir mes projets
-  <span class="transition-transform duration-200 group-hover:translate-x-0.5">
-    →
-  </span>
-</a>
-
-</div>
-
-<!-- Scroll down -->
-<a href="#about" class="scroll-down hidden sm:flex">
-  <div class="mouse"></div>
-  <span class="text">Défiler pour en savoir plus</span>
-</a>
-</section>
+<!-- PREMIER ÉCRAN (hologramme santé) -->
+<Hero />
 
 <!-- À PROPOS -->
 <section id="about" data-aos="fade-up" class="max-w-5xl mx-auto py-16 sm:py-20 px-4 sm:px-6">
