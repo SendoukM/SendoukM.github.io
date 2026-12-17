@@ -1,0 +1,65 @@
+---
+// « Sur mon GitHub » : mes dépôts publics les plus récents.
+// Les cartes sont générées au build (visibles sans JavaScript), puis actualisées
+// dans le navigateur avec les données en direct de l'API GitHub.
+import { REPOS_URL, GITHUB_USER, pickRepos, cardHTML } from '../scripts/lib/github-repos.js';
+
+let repos = [];
+try {
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN}`;
+  const res = await fetch(REPOS_URL, { headers });
+  if (res.ok) repos = pickRepos(await res.json());
+  else console.warn(`[GithubProjects] API GitHub : HTTP ${res.status}, le navigateur réessaiera`);
+} catch (e) {
+  console.warn('[GithubProjects] API GitHub injoignable au build, le navigateur réessaiera', e.message);
+}
+const profile = `https://github.com/${GITHUB_USER}`;
+---
+<section id="github" class="bg-gray-50 py-10 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto" data-aos="fade-up">
+    <div class="section-wrapper mb-3">
+      <h3 class="section-title text-2xl sm:text-3xl font-semibold text-blue-800">
+        Sur mon GitHub (최근 프로젝트)
+      </h3>
+    </div>
+    <p class="text-center text-gray-600 text-sm sm:text-base mb-8">
+      Mes projets publics les plus récents, mis à jour automatiquement.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div id="gh-repos" class="contents" set:html={repos.map(cardHTML).join('')}></div>
+
+      <a href={profile} target="_blank" rel="noopener"
+         class="group rounded-2xl border-2 border-dashed border-blue-200 hover:border-blue-500 hover:bg-blue-50/60 transition p-6 flex flex-col items-center justify-center text-center min-h-[170px]">
+        <img src="assets/img/icones/github.png" alt="" class="w-8 h-8 mb-3 opacity-80 group-hover:opacity-100" />
+        <span class="font-semibold text-blue-800">Voir tout mon GitHub</span>
+        <span class="text-xs text-gray-500 mt-1">github.com/{GITHUB_USER}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { REPOS_URL, pickRepos, cardHTML } from '../scripts/lib/github-repos.js';
+
+  // Actualise les cartes avec les données en direct (cache 10 min dans la session)
+  const box = document.getElementById('gh-repos');
+  const KEY = 'gh-repos-cache';
+  async function refresh() {
+    let list = null;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (c && Date.now() - c.t < 600000) list = c.data;
+    } catch {}
+    if (!list) {
+      const res = await fetch(REPOS_URL, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return; // limite d'appels atteinte, etc. : on garde les cartes du build
+      list = await res.json();
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), data: list })); } catch {}
+    }
+    const html = pickRepos(list).map(cardHTML).join('');
+    if (html) box.innerHTML = html;
+  }
+  if (box) refresh().catch(() => {});
+</script>

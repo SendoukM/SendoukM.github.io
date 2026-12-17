@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MainNav from '../components/MainNav.astro';
-import SkillScanner from '../components/SkillScanner.astro';
+import GithubProjects from '../components/GithubProjects.astro';
 const year = new Date().getFullYear();
 ---
 <BaseLayout
@@ -175,8 +175,8 @@ class="min-h-screen pt-24 flex flex-col justify-center items-center text-center 
   </div>
 </div>
 
-<!-- SCANNER DE COMPÉTENCES (corps humain 3D) -->
-<SkillScanner />
+<!-- MES DERNIERS PROJETS GITHUB -->
+<GithubProjects />
 
 <!-- PARCOURS / TIMELINE -->
 <section id="experience" class="bg-white py-16 sm:py-20">

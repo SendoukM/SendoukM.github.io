@@ -23,6 +23,9 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 22
+        env:
+          # Permet de lire l'API GitHub au build sans limite d'appels (section « Sur mon GitHub »)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: build
