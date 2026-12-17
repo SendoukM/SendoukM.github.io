@@ -1,51 +1,58 @@
 ---
-// Premier écran : hologramme « santé connectée » (puce à croix médicale, circuits, arc lumineux).
-// Tout est dessiné en SVG/CSS : aucune image externe, léger et animé.
+// Premier écran interactif : hologramme « santé + code » (profil, engrenage, puce </>, alvéoles d'icônes).
+// - L'hologramme suit la souris (parallaxe en profondeur + légère inclinaison 3D).
+// - Les alvéoles avec un libellé sont des liens vers les sections du site.
+// Tout est en SVG/CSS + quelques lignes de JS : aucune image externe.
 
-// --- Circuits générés autour de la puce (centre 320,300 ; puce de 70 px) ---
-const C = { x: 320, y: 300 }, H = 35;
-const traces = [];
-const side = (dir) => {
-  // dir : 'left' | 'right' | 'top'
-  const offs = [-24, -12, 0, 12, 24];
-  offs.forEach((o, i) => {
-    const len1 = 18 + (i % 2) * 14;
-    const diag = 16 + ((i * 7) % 3) * 10;
-    const len2 = 40 + ((i * 13) % 4) * 22;
-    const bend = o === 0 ? 0 : Math.sign(o);
-    let d, end;
-    if (dir === 'left' || dir === 'right') {
-      const s = dir === 'left' ? -1 : 1;
-      const x0 = C.x + s * H, y0 = C.y + o;
-      const x1 = x0 + s * len1, x2 = x1 + s * diag, y2 = y0 + bend * diag, x3 = x2 + s * len2;
-      d = `M${x0} ${y0} H${x1} L${x2} ${y2} H${x3}`;
-      end = [x3, y2];
-    } else {
-      const x0 = C.x + o, y0 = C.y - H;
-      const y1 = y0 - len1, y2 = y1 - diag, x2 = x0 + bend * diag, y3 = y2 - len2 * 0.8;
-      d = `M${x0} ${y0} V${y1} L${x2} ${y2} V${y3}`;
-      end = [x2, y3];
-    }
-    traces.push({ d, end, delay: ((traces.length * 0.37) % 3).toFixed(2) });
-  });
+// Icônes (dessinées dans une boîte 24×24)
+const ICONS = {
+  molecule: 'M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M5 5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0 M19 5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0 M5 19m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0 M19 19m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0 M6.2 6.2l4 4 M17.8 6.2l-4 4 M6.2 17.8l4-4 M17.8 17.8l-4-4',
+  tube: 'M8 3h8 M10 3v13.5a2 2 0 0 0 4 0V3 M10 10h4',
+  cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5',
+  pills: 'M8.5 19l10-10a3.5 3.5 0 0 0-5-5l-10 10a3.5 3.5 0 0 0 5 5z M8.5 9l5 5',
+  brain: 'M9.5 4a3 3 0 0 0-3 3 3 3 0 0 0-2.5 4.5A3 3 0 0 0 6.5 16a3 3 0 0 0 5 2V5a2.5 2.5 0 0 0-2-1z M14.5 4a3 3 0 0 1 3 3 3 3 0 0 1 2.5 4.5A3 3 0 0 1 17.5 16a3 3 0 0 1-5 2',
+  flask: 'M9 3h6 M10 3v6l-5 10a1.4 1.4 0 0 0 1.3 2h11.4a1.4 1.4 0 0 0 1.3-2L14 9V3 M7.5 15h9',
+  dna: 'M8 3c0 5 8 5 8 9s-8 4-8 9 M16 3c0 5-8 5-8 9s8 4 8 9 M9 6.5h6 M9 17.5h6',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z M6.5 12h3l1.2-2.2 2 4.2 1.2-2h3.6',
+  microscope: 'M5 21h14 M8 21a6.5 6.5 0 0 1 9-8 M9.5 4l4 2-3 6-4-2z M11.5 9l2 1 M12 17h5',
+  chat: 'M4 5h16v10H9.5L5 19v-4H4z M8.5 10h.01 M12 10h.01 M15.5 10h.01',
 };
-side('left'); side('right'); side('top');
-// broches de la puce
-const pins = [];
-for (const o of [-24, -12, 0, 12, 24]) {
-  pins.push(`M${C.x - H - 6} ${C.y + o} H${C.x - H}`, `M${C.x + H} ${C.y + o} H${C.x + H + 6}`, `M${C.x + o} ${C.y - H - 6} V${C.y - H}`, `M${C.x + o} ${C.y + H} V${C.y + H + 6}`);
-}
+
+// Alvéoles : centre, profondeur de parallaxe, lien éventuel
+const HEXES = [
+  { x: 112, y: 138, icon: 'molecule', d: 0.9 },
+  { x: 152, y: 208, icon: 'tube', d: 0.6 },
+  { x: 96, y: 286, icon: 'cube', d: 1 },
+  { x: 168, y: 356, icon: 'pills', d: 0.7 },
+  { x: 205, y: 140, d: 0.5 },
+  { x: 60, y: 210, d: 1.1 },
+  { x: 128, y: 420, d: 0.8 },
+  { x: 205, y: 222, icon: 'brain', d: 0.45 },
+  { x: 520, y: 128, icon: 'flask', d: 0.8, href: '#projects', label: 'Projets' },
+  { x: 575, y: 210, icon: 'dna', d: 1, href: '#about', label: 'À propos' },
+  { x: 492, y: 210, icon: 'heart', d: 0.55, href: '#experience', label: 'Parcours' },
+  { x: 530, y: 305, icon: 'microscope', d: 0.75, href: '#github', label: 'GitHub' },
+  { x: 585, y: 390, icon: 'chat', d: 1.05, href: '/pages/contact.html', label: 'Contact' },
+  { x: 455, y: 110, d: 0.6 },
+  { x: 610, y: 300, d: 1.2 },
+];
+const hexPts = (r) => [0, 60, 120, 180, 240, 300].map((a) => {
+  const t = (a * Math.PI) / 180;
+  return `${(r * Math.cos(t)).toFixed(1)},${(r * Math.sin(t)).toFixed(1)}`;
+}).join(' ');
+const HEX = hexPts(30);
+
+// Dents de l'engrenage (centre 372,238)
+const teeth = Array.from({ length: 10 }, (_, i) => i * 36);
 ---
-<section id="home" class="hero relative min-h-screen overflow-hidden flex items-center pt-20 pb-10">
-  <!-- Fond : bleu profond, flou de profondeur, halos -->
+<section id="home" class="hero relative min-h-screen overflow-hidden flex items-center pt-20 pb-32 lg:pb-10">
   <div class="hero-bg absolute inset-0" aria-hidden="true">
-    <div class="blob blob-figure"></div>
+    <div class="blob blob-coat"></div>
     <div class="blob blob-a"></div>
     <div class="blob blob-b"></div>
-    <span class="bokeh" style="left:12%;top:22%;width:90px;height:90px"></span>
-    <span class="bokeh" style="left:78%;top:14%;width:60px;height:60px"></span>
-    <span class="bokeh" style="left:88%;top:70%;width:120px;height:120px"></span>
-    <span class="bokeh" style="left:6%;top:78%;width:70px;height:70px"></span>
+    <span class="bokeh" style="left:10%;top:20%;width:80px;height:80px"></span>
+    <span class="bokeh" style="left:84%;top:16%;width:60px;height:60px"></span>
+    <span class="bokeh" style="left:90%;top:72%;width:110px;height:110px"></span>
   </div>
 
   <!-- Fondu vers la suite de la page (fond gris clair) -->
@@ -68,135 +75,214 @@ for (const o of [-24, -12, 0, 12, 24]) {
       <p class="hero-meta">IUT Montpellier-Sète · Montpellier, France</p>
     </div>
 
-    <!-- Hologramme -->
-    <div class="order-1 lg:order-2 relative" aria-hidden="true">
-      <svg class="holo w-full h-auto" viewBox="0 0 640 520" role="presentation">
+    <!-- Hologramme interactif -->
+    <div class="order-1 lg:order-2 relative holo-wrap" id="holo-wrap">
+      <svg class="holo w-full h-auto" id="holo" viewBox="0 0 640 520" role="group" aria-label="Hologramme interactif : les alvéoles mènent aux sections du site">
         <defs>
-          <linearGradient id="h-arc" x1="0" x2="1">
-            <stop offset="0" stop-color="#ff6ad5" />
-            <stop offset=".5" stop-color="#a78bfa" />
-            <stop offset="1" stop-color="#5ee7ff" />
-          </linearGradient>
-          <radialGradient id="h-halo">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".9" />
-            <stop offset=".35" stop-color="#a5f3fc" stop-opacity=".45" />
-            <stop offset="1" stop-color="#60a5fa" stop-opacity="0" />
+          <radialGradient id="h-light">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset=".25" stop-color="#ffd2b0" stop-opacity=".95" />
+            <stop offset=".6" stop-color="#ff8a5c" stop-opacity=".35" />
+            <stop offset="1" stop-color="#ff8a5c" stop-opacity="0" />
           </radialGradient>
+          <linearGradient id="h-streak" x1="0" x2="1">
+            <stop offset="0" stop-color="#9fdcff" stop-opacity="0" />
+            <stop offset=".45" stop-color="#ffffff" stop-opacity=".9" />
+            <stop offset=".55" stop-color="#ffffff" stop-opacity=".9" />
+            <stop offset="1" stop-color="#9fdcff" stop-opacity="0" />
+          </linearGradient>
           <filter id="h-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3.2" result="b" />
-            <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            <feGaussianBlur stdDeviation="2.6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
-          <filter id="h-soft"><feGaussianBlur stdDeviation="1.2" /></filter>
+          <filter id="h-big" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14" /></filter>
         </defs>
 
-        <!-- halo et sol lumineux -->
-        <ellipse cx="320" cy="300" rx="170" ry="150" fill="url(#h-halo)" opacity=".55" />
-        <ellipse cx="320" cy="440" rx="190" ry="22" fill="#a5f3fc" opacity=".18" />
-
-        <!-- arcs -->
-        <path class="arc-main" d="M110 300 A210 210 0 0 1 530 300" fill="none" stroke="url(#h-arc)" stroke-width="4" stroke-linecap="round" filter="url(#h-glow)" />
-        <path d="M140 300 A180 180 0 0 1 500 300" fill="none" stroke="#bff6ff" stroke-width="1" stroke-dasharray="2 7" opacity=".6" />
-        <path class="arc-scan" d="M110 300 A210 210 0 0 1 530 300" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" filter="url(#h-glow)" />
-
-        <!-- circuits -->
-        <g fill="none" stroke="#bdf4ff" stroke-width="1.6" opacity=".85" filter="url(#h-glow)">
-          {traces.map((t) => <path d={t.d} />)}
-        </g>
-        <g fill="none" stroke="#ffffff" stroke-width="2.2" filter="url(#h-glow)">
-          {traces.map((t) => <path class="pulse" d={t.d} style={`animation-delay:${t.delay}s`} />)}
-        </g>
-        <g fill="#e6fbff" filter="url(#h-glow)">
-          {traces.map((t) => <circle class="node" cx={t.end[0]} cy={t.end[1]} r="3.2" style={`animation-delay:${t.delay}s`} />)}
+        <!-- Lumière au creux de la « main » -->
+        <g class="layer" data-depth="0.15">
+          <ellipse cx="330" cy="420" rx="150" ry="34" fill="url(#h-light)" filter="url(#h-big)" opacity=".9" />
+          <rect x="0" y="418" width="640" height="3" fill="url(#h-streak)" filter="url(#h-glow)" />
+          <ellipse cx="330" cy="419" rx="26" ry="6" fill="#fff" filter="url(#h-glow)" />
         </g>
 
-        <!-- puce + croix -->
-        <g filter="url(#h-glow)">
-          <path d={pins.join(' ')} stroke="#d8f8ff" stroke-width="2" />
-          <rect x="285" y="265" width="70" height="70" rx="8" fill="#1d4f8f" fill-opacity=".55" stroke="#e0fbff" stroke-width="2.2" />
-          <rect x="293" y="273" width="54" height="54" rx="5" fill="#ffffff" fill-opacity=".1" stroke="#a5f3fc" stroke-width="1" />
-          <path class="cross" d="M312 281h16v11h11v16h-11v11h-16v-11h-11v-16h11z" fill="#ffffff" />
+        <!-- Cœur de l'hologramme : profil, engrenage, puce </> -->
+        <g class="layer" data-depth="0.35" fill="none" stroke="#d6f3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#h-glow)">
+          <path class="core" d="M318 372 C318 340 298 326 296 292 C292 228 330 168 388 166 C436 166 462 204 458 242 L472 270 L457 277 L460 292 L452 298 L456 311 C448 326 428 326 420 329 L420 372" />
+          <g class="gear">
+            <circle cx="372" cy="238" r="24" />
+            <circle cx="372" cy="238" r="9" />
+            {teeth.map((a) => <rect x="367.5" y="206" width="9" height="9" rx="1.5" transform={`rotate(${a} 372 238)`} />)}
+          </g>
+          <path d="M396 280 h22 M402 296 h16 M330 300 c10 -8 22 -6 30 4" stroke-width="1.6" opacity=".8" />
+          <path d="M272 318 H300 L318 300 M272 330 H310 M272 342 H296 L312 358" stroke-width="1.6" />
+          <path class="pulse" d="M272 318 H300 L318 300" stroke="#fff" stroke-width="2.4" />
+          <path d="M212 300 H186 M212 318 H170 M212 336 H186" stroke-width="1.6" />
+          <circle cx="182" cy="300" r="3.5" fill="#d6f3ff" /><circle cx="166" cy="318" r="3.5" fill="#d6f3ff" /><circle cx="182" cy="336" r="3.5" fill="#d6f3ff" />
+          <path class="pulse p2" d="M170 318 H212" stroke="#fff" stroke-width="2.4" />
+          <g class="chip" tabindex="0" role="button" aria-label="Activer l'hologramme">
+            <path d="M216 296 h-6 M216 318 h-6 M216 340 h-6 M268 296 h6 M268 318 h6 M268 340 h6 M226 286 v-6 M242 286 v-6 M258 286 v-6 M226 350 v6 M242 350 v6 M258 350 v6" stroke-width="1.8" />
+            <rect x="216" y="286" width="52" height="64" rx="7" fill="#0d3550" fill-opacity=".6" />
+            <text x="242" y="327" text-anchor="middle" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#ffffff" stroke="none">&lt;/&gt;</text>
+          </g>
         </g>
 
-        <!-- éléments flottants (HUD) -->
-        <g class="float f1" stroke="#cdf6ff" fill="none" stroke-width="1.4" filter="url(#h-soft)">
-          <polygon points="58,160 82,146 106,160 106,188 82,202 58,188" opacity=".7" />
-          <path d="M74 158 C90 166 74 180 90 188 M90 158 C74 166 90 180 74 188 M76 166 H88 M76 180 H88" />
+        <!-- particules -->
+        <g class="layer" data-depth="0.6" fill="#bfeaff">
+          {[[300, 150], [430, 140], [250, 230], [480, 360], [290, 390], [410, 400], [350, 120]].map(([x, y], i) => (
+            <circle class="spark" cx={x} cy={y} r={i % 2 ? 1.6 : 2.4} style={`animation-delay:${i * 0.6}s`} />
+          ))}
         </g>
-        <g class="float f2" stroke="#cdf6ff" fill="none" stroke-width="1.4" filter="url(#h-soft)">
-          <polygon points="530,130 554,116 578,130 578,158 554,172 530,158" opacity=".7" />
-          <path d="M542 150 L548 140 L554 146 L560 134 L566 144" />
-        </g>
-        <g class="float f3" stroke="#cdf6ff" fill="none" stroke-width="1.4" opacity=".85">
-          <path d="M150 330 v14 h18 v-14 M159 318 v18 M153 330 l6 6 6-6" />
-          <path d="M470 330 v14 h18 v-14 M479 318 v18 M473 330 l6 6 6-6" />
-        </g>
-        <g class="float f2" opacity=".8">
-          <rect x="452" y="372" width="7" height="22" fill="#a5f3fc" /><rect x="463" y="362" width="7" height="32" fill="#a5f3fc" />
-          <rect x="474" y="378" width="7" height="16" fill="#a5f3fc" /><rect x="485" y="356" width="7" height="38" fill="#a5f3fc" />
-          <rect x="496" y="368" width="7" height="26" fill="#a5f3fc" />
-        </g>
-        <g class="float f1" stroke="#cdf6ff" fill="none" stroke-width="1.3" opacity=".8">
-          <circle cx="560" cy="250" r="14" /><path d="M556 246 a5 5 0 1 1 0.1 0 M563 253 l5 5" />
-          <path d="M80 250 h20 l4 -10 6 22 5 -12 h20" />
-        </g>
-        <g class="float f3" fill="#d8f8ff" opacity=".7">
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <rect x={170 + i * 5} y={150 + (i % 3) * 4} width="2" height={18 - (i % 3) * 4} />)}
-        </g>
-        <g font-family="ui-monospace, monospace" font-size="10" fill="#dff7ff" opacity=".75">
-          <text x="120" y="112">HR 72 bpm</text>
-          <text x="470" y="96">SpO₂ 98 %</text>
-          <text x="300" y="470" class="hidden sm:block">&lt;/&gt; code · santé</text>
+
+        <!-- Alvéoles (icônes) -->
+        {HEXES.map((h, i) => {
+          const inner = (
+            <g class="hex-in" style={`animation-delay:${-(i * 0.7).toFixed(1)}s`}>
+              <polygon points={HEX} class="hex-shape" />
+              {h.icon && <path d={ICONS[h.icon]} class="hex-icon" transform="translate(-12 -12)" />}
+              {h.label && <text y="48" text-anchor="middle" class="hex-label">{h.label}</text>}
+            </g>
+          );
+          return (
+            <g class="layer" data-depth={h.d}>
+              <g transform={`translate(${h.x} ${h.y})`}>
+                {h.href ? (
+                  <a href={h.href} class="hex hex-nav" aria-label={`Aller à : ${h.label}`}>{inner}</a>
+                ) : (
+                  <g class={`hex ${h.icon ? '' : 'hex-empty'}`} aria-hidden="true">{inner}</g>
+                )}
+              </g>
+            </g>
+          );
+        })}
+
+        <g font-family="ui-monospace, monospace" font-size="10" fill="#cfeeff" opacity=".7" class="layer" data-depth="0.25" aria-hidden="true">
+          <text x="252" y="470" id="hud-hr">HR 72 bpm</text>
+          <text x="352" y="470">· code · santé</text>
         </g>
       </svg>
+      <p class="holo-hint" aria-hidden="true">Survolez les alvéoles · cliquez pour naviguer</p>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    background:
-      radial-gradient(ellipse 70% 60% at 62% 48%, #b4cdea 0%, #7aa0cf 28%, #3a68a8 58%, #17305f 88%, #0f2147 100%);
+    background: radial-gradient(ellipse 75% 70% at 62% 48%, #24506a 0%, #163a52 35%, #0c2335 70%, #071522 100%);
     color: #fff;
   }
-  .blob { position: absolute; border-radius: 9999px; filter: blur(60px); }
-  .blob-figure { left: 52%; top: 8%; width: 34%; height: 95%; background: #2f63ad; opacity: .55; border-radius: 45% 45% 30% 30%; }
-  .blob-a { left: -8%; top: 30%; width: 45%; height: 60%; background: #1e3f7a; opacity: .7; }
-  .blob-b { right: -10%; top: -10%; width: 40%; height: 50%; background: #c7dbf2; opacity: .35; }
-  .bokeh { position: absolute; border-radius: 9999px; background: #e0efff; opacity: .16; filter: blur(14px); }
-
+  .blob { position: absolute; border-radius: 9999px; filter: blur(70px); }
+  .blob-coat { left: 46%; top: 2%; width: 30%; height: 100%; background: #6f93a9; opacity: .22; border-radius: 40% 40% 20% 20%; }
+  .blob-a { left: -10%; top: 30%; width: 45%; height: 60%; background: #0a1b2b; opacity: .8; }
+  .blob-b { right: -8%; top: -8%; width: 36%; height: 46%; background: #2f6a8a; opacity: .35; }
+  .bokeh { position: absolute; border-radius: 9999px; background: #cfe9ff; opacity: .1; filter: blur(14px); }
   .hero-fade { background: linear-gradient(to bottom, rgba(249, 250, 251, 0) 0%, rgba(249, 250, 251, .55) 55%, #f9fafb 100%); }
-  .hero-kicker { font: 500 12px/1 ui-monospace, 'IBM Plex Mono', monospace; letter-spacing: .22em; color: #bfe9ff; }
+
+  .hero-kicker { font: 500 12px/1 ui-monospace, 'IBM Plex Mono', monospace; letter-spacing: .22em; color: #9fdcff; }
   .hero-name {
     font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -.02em;
     font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: .98; margin: .9rem 0 .2rem;
-    text-shadow: 0 6px 40px rgba(10, 30, 70, .45);
+    text-shadow: 0 6px 40px rgba(0, 10, 25, .5);
   }
   .hero-ko { font-family: 'Noto Sans KR', sans-serif; font-size: 1.1rem; letter-spacing: .4em; color: #cfe7ff; opacity: .85; }
   .hero-tagline { margin-top: 1.4rem; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.65; color: #e3eefb; max-width: 34rem; }
-  .hero-meta { margin-top: 1.6rem; font-size: .8rem; color: #b9cfe9; }
+  .hero-meta { margin-top: 1.6rem; font-size: .8rem; color: #a9c3d6; }
   .hero-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: .7rem; font-weight: 600; font-size: .95rem; transition: transform .2s, background .2s, box-shadow .2s; }
-  .hero-btn-main { background: #fff; color: #163a73; box-shadow: 0 10px 30px rgba(8, 25, 60, .35); }
-  .hero-btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(8, 25, 60, .45); }
-  .hero-btn-ghost { border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; backdrop-filter: blur(6px); background: rgba(255, 255, 255, .08); }
-  .hero-btn-ghost:hover { background: rgba(255, 255, 255, .18); }
+  .hero-btn-main { background: #fff; color: #0f2d45; box-shadow: 0 10px 30px rgba(0, 10, 25, .4); }
+  .hero-btn-main:hover { transform: translateY(-2px); }
+  .hero-btn-ghost { border: 1.5px solid rgba(255, 255, 255, .7); color: #fff; background: rgba(255, 255, 255, .06); }
+  .hero-btn-ghost:hover { background: rgba(255, 255, 255, .16); }
 
-  .holo { max-height: 70vh; }
-  .pulse { stroke-dasharray: 10 260; stroke-dashoffset: 270; animation: pulse 3s linear infinite; }
+  /* Hologramme */
+  .holo-wrap { perspective: 900px; }
+  .holo { max-height: 70vh; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; overflow: visible; }
+  .holo-hint { text-align: center; font: 11px ui-monospace, monospace; color: #9fc6dd; letter-spacing: .12em; margin-top: -.5rem; }
+
+  .hex-shape { fill: rgba(120, 200, 235, .04); stroke: #67b8d6; stroke-width: 1.3; opacity: .75; transition: fill .25s, stroke .25s, opacity .25s; }
+  .hex-empty .hex-shape { opacity: .35; }
+  .hex-icon { fill: none; stroke: #e8f8ff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: url(#h-glow); }
+  .hex-label { font: 600 12px ui-sans-serif, system-ui, sans-serif; fill: #fff; opacity: 0; transition: opacity .25s; letter-spacing: .04em; }
+  .hex-nav { cursor: pointer; outline: none; }
+  .hex-nav .hex-shape { stroke: #8fd3ee; opacity: .95; }
+  .hex-nav:hover .hex-shape, .hex-nav:focus-visible .hex-shape { fill: rgba(140, 215, 245, .22); stroke: #fff; opacity: 1; filter: url(#h-glow); }
+  .hex-nav:hover .hex-label, .hex-nav:focus-visible .hex-label { opacity: 1; }
+  .hex-nav:hover .hex-in, .hex-nav:focus-visible .hex-in { animation-play-state: paused; }
+  @media (hover: none) { .hex-label { opacity: .9; } .holo-hint { display: none; } }
+
+  .hex-in { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  .gear { transform-origin: 372px 238px; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pulse { stroke-dasharray: 8 120; stroke-dashoffset: 128; animation: pulse 2.6s linear infinite; }
+  .p2 { animation-delay: -1.3s; }
   @keyframes pulse { to { stroke-dashoffset: 0; } }
-  .node { animation: node 3s ease-in-out infinite; }
-  @keyframes node { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-  .arc-scan { stroke-dasharray: 40 700; animation: scan 5s ease-in-out infinite; }
-  @keyframes scan { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: -660; } }
-  .cross { transform-origin: 320px 300px; animation: beat 1.6s ease-in-out infinite; }
-  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.08); } 24% { transform: scale(1); } 36% { transform: scale(1.05); } }
-  .float { animation: float 6s ease-in-out infinite; }
-  .f2 { animation-duration: 7.5s; animation-delay: -2s; }
-  .f3 { animation-duration: 9s; animation-delay: -4s; }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .spark { animation: spark 3.5s ease-in-out infinite; }
+  @keyframes spark { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
 
-  @media (max-width: 1023px) { .holo { max-height: 42vh; } }
+  .chip { cursor: pointer; outline: none; }
+  .chip:focus-visible rect { stroke: #fff; stroke-width: 3; }
+  .holo.boost .core, .holo.boost .gear { stroke: #fff; }
+  .holo.boost .hex-shape { stroke: #fff; opacity: 1; }
+  .holo.boost .chip rect { fill: #1d6a92; }
+
+  @media (max-width: 1023px) { .holo { max-height: 46vh; } }
   @media (prefers-reduced-motion: reduce) {
-    .pulse, .node, .arc-scan, .cross, .float { animation: none; }
-    .pulse, .arc-scan { opacity: 0; }
+    .hex-in, .gear, .pulse, .spark { animation: none; }
+    .pulse { opacity: 0; }
+    .holo { transition: none; }
   }
 </style>
+
+<script>
+  // Interactivité : parallaxe des couches + inclinaison 3D qui suivent la souris,
+  // pouls qui monte quand on bouge vite, clic sur la puce = tout s'illumine.
+  const wrap = document.getElementById('holo-wrap');
+  const svg = document.getElementById('holo');
+  const hr = document.getElementById('hud-hr');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (wrap && svg) {
+    const layers = [...svg.querySelectorAll('.layer')].map((el) => ({ el, d: parseFloat(el.dataset.depth || '0.5') }));
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, bpm = 72, speed = 0, lastX = 0, lastY = 0;
+
+    const frame = () => {
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      for (const { el, d } of layers) el.setAttribute('transform', `translate(${(x * d * 14).toFixed(2)} ${(y * d * 10).toFixed(2)})`);
+      svg.style.setProperty('--ry', `${(x * 6).toFixed(2)}deg`);
+      svg.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`);
+      speed *= 0.92;
+      bpm += (72 + Math.min(speed * 0.8, 60) - bpm) * 0.05;
+      if (hr) hr.textContent = `HR ${Math.round(bpm)} bpm`;
+      const moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 || speed > 0.3 || Math.abs(bpm - 72) > 0.5;
+      raf = moving ? requestAnimationFrame(frame) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    if (!reduce) {
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const r = wrap.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return; // premier écran hors de vue
+        tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+        ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+        speed += Math.hypot(e.clientX - lastX, e.clientY - lastY) * 0.05;
+        lastX = e.clientX; lastY = e.clientY;
+        kick();
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+    }
+
+    // Clic (ou Entrée) sur la puce </> : tout s'illumine un instant
+    const chip = svg.querySelector('.chip');
+    const boost = () => {
+      svg.classList.add('boost');
+      speed += 60; kick();
+      setTimeout(() => svg.classList.remove('boost'), 700);
+    };
+    chip?.addEventListener('click', boost);
+    chip?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boost(); }
+    });
+  }
+</script>
